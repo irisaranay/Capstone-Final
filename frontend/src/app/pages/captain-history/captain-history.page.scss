@@ -1,0 +1,349 @@
+/* ===================== GENERAL ===================== */
+ion-content {
+  --background: #f9fafb;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===================== CONTAINER ===================== */
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f9fafb;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 250px;
+  background: #03144e;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  transition: width 0.3s ease, padding 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+.sidebar.collapsed { width: 0; padding: 0; }
+
+.menu-header { 
+  position: relative; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 20px 0; 
+  height: 220px; 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+  overflow: hidden; 
+  z-index: 1; 
+}
+.menu-header::before { 
+  content: ""; 
+  position: absolute; 
+  inset: 0; 
+  background-image: url('/assets/consolacion.jpg'); 
+  background-size: cover; 
+  background-position: center; 
+  filter: blur(2px) brightness(0.6); 
+  z-index: 0; 
+}
+.menu-header::after { 
+  content: ""; 
+  position: absolute; 
+  inset: 0; 
+  background: rgba(0, 0, 0, 0.3); 
+  z-index: 1; 
+}
+.logo-img { 
+  position: relative; 
+  z-index: 2; 
+  width: 140px; 
+  height: 140px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  background: rgba(255,255,255,0.95); 
+  padding:0.2px; 
+  border:0.1px solid #fff; 
+  box-shadow:0 4px 12px rgba(0,0,0,0.3); 
+  transition: width 0.3s ease, height 0.3s ease; 
+}
+.sidebar.collapsed .logo-img { width: 50px; height: 50px; }
+.logo-text { margin-top: 12px; font-size: 20px; font-weight: 700; color: #fff; text-align: center; z-index: 2; }
+.sidebar.collapsed .logo-text { display: none; }
+
+.menu { list-style: none; margin: 0; padding: 16px 0; }
+.menu li { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 8px; color: #cbd5e1; font-size: 17px; font-weight: 500; cursor: pointer; transition: all 0.25s ease; }
+.menu li ion-icon { font-size: 22px; color: #94a3b8; transition: all 0.25s ease; }
+.menu li:hover, .menu li.active { background: rgba(37, 99, 235, 0.9); color: #fff; transform: translateX(3px); }
+.menu li:hover ion-icon, .menu li.active ion-icon { color: #fff; }
+.sidebar.collapsed .menu li span { display: none; }
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; font-size: 16px; background: #f8f9fa; transition: all 0.3s ease; }
+
+/* ===================== TOP NAV ===================== */
+ion-header.topnav { background: #2563eb; height: 80px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.topnav-left { display: flex; align-items: center; }
+.menu-toggle { font-size: 28px; color: #fff; margin-right: 15px; cursor: pointer; transition: transform 0.2s ease; }
+.menu-toggle:hover { transform: scale(1.1); }
+.topnav-title { color: #fff; font-size: 22px; font-weight: 700; text-transform: uppercase; }
+.topnav-right { display: flex; align-items: center; gap: 14px; }
+.date-text { color: #fff; font-size: 16px; font-weight: 500; }
+ion-header.topnav ion-icon { color: #fff; font-size: 22px; }
+
+/* ===================== TOP BAR & SEARCH ===================== */
+.top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px; padding: 12px 16px; background: #fff; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+.topnav-center { flex: 1; display: flex; justify-content: center; }
+
+/* ===================== CARDS ===================== */
+.cards-container {
+  display: flex;
+  gap: 16px;
+  margin: 16px;
+}
+
+.card {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 16px;
+  color: #64748b; /* grayish text */
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827; /* dark text for readability */
+}
+.card {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  /* NEW LAYOUT */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-icon {
+  font-size: 48px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Colored Cards */
+.card.registrations {
+  background: #269be900;      /* light blue */
+  border-left: 6px solid #38bdf8; /* blue accent */
+}
+.card.registrations .card-icon { color: #38bdf8; }
+
+.card.card-last-month {
+  background: #d1fae50a;      /* light green */
+  border-left: 6px solid #22c55e; /* green accent */
+}
+.card.card-last-month .card-icon { color: #22c55e; }
+
+.card.card-cycle-bin {
+  background: #fee2e20f;      /* light red */
+  border-left: 6px solid #ef4444; /* red accent */
+}
+.card.card-cycle-bin .card-icon { color: #ef4444; }
+
+
+/* ===================== TABLE ===================== */
+.table-container {
+  margin-top: 25px;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+
+    thead th {
+      background-color: #03144e;
+      color: #fff;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+      border-bottom: 2px solid #1e40af;
+      font-size: 16px; /* Adjust this for header text size */
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f1f5f9;
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    tbody tr:hover {
+      background-color: #e0e7ff;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+      font-size: 13.5px; /* Adjust this for body text size */
+    }
+  }
+}
+
+.user-photo {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ===================== TABLE STYLE ===================== */
+.recent-section {
+  margin-top: 25px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Table header */
+.table-header {
+  background-color: #03144e;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  border-bottom: 2px solid #1e40af;
+}
+
+.table-header ion-col {
+  padding: 12px;
+}
+
+/* Table rows */
+.table-row:nth-child(even) {
+  background-color: #f1f5f9;
+}
+
+.table-row:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.table-row:hover {
+  background-color: #e0e7ff;
+}
+
+.table-row ion-col {
+  padding: 12px;
+  text-align: center;
+  font-size: 13.5px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Profile photo */
+.profile-photo {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
+/* Status badges */
+.status-pending {
+  color: #856404;
+  background-color: #fff3cd;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-approved {
+  color: #155724;
+  background-color: #d4edda;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-rejected {
+  color: #721c24;
+  background-color: #f8d7da;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Action button */
+ion-button {
+  --background: #4a90e2;
+  --color: #fff;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+ion-button:hover {
+  --background: #357ab8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table-header ion-col,
+  .table-row ion-col {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .profile-photo {
+    width: 40px;
+    height: 40px;
+  }
+}

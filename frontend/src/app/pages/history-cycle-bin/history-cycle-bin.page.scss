@@ -1,0 +1,279 @@
+/* ===================== TOP BAR (Search + Filters) ===================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 20px 18px; /* lower margin to give space below topnav */
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Search container =========================================== */
+.search-container {
+  position: relative;
+  flex-grow: 1; /* expand wide until filters */
+  min-width: 150px;
+}
+
+.search-container input {
+  width: 70%;
+  padding: 10px 40px 10px 15px;
+  border-radius: 20px;
+  border: 2px solid #2563eb;
+  outline: none;
+  font-size: 15px;
+  background-color: #fff;
+  color: #000;
+  transition: 0.2s;
+}
+
+.search-container input:focus {
+  box-shadow: 0 0 5px #2563eb;
+}
+
+/* ===================== SEARCH CONTAINER ===================== */
+.search-container {
+  position: relative;
+  flex-grow: 1;
+  min-width: 250px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px 40px 10px 15px; /* leave space for icon on the right */
+  border-radius: 25px;
+  border: 2px solid #2563eb;
+  outline: none;
+  font-size: 15px;
+  background-color: #fff;
+  color: #000;
+  transition: 0.2s;
+}
+
+.search-container input:focus {
+  box-shadow: 0 0 5px #2563eb;
+}
+
+/* ✅ Search icon inside the input (right-aligned) */
+.search-container .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #2563eb;
+  pointer-events: none;
+}
+
+/* ===================== FILTERS ===================== */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px; /* ✅ more spacing between sections */
+  margin: 10px 20px 18px;
+  padding: 15px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Date filter */
+.date-filter-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 12px;
+
+}
+
+.date-filter-container label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.date-filter-container input[type='date'] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #fafafa;
+  color: #333;
+  transition: all 0.2s;
+}
+
+.date-filter-container input[type='date']:hover {
+  border-color: #2563eb;
+}
+
+/* Filter dropdown group */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* ✅ more space between dropdowns */
+}
+
+.filter-group select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  min-width: 150px;
+}
+
+.filter-group select:hover {
+  border-color: #2563eb;
+}
+
+/* Responsive (stack filters on small screens) */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-group select,
+  .date-filter-container {
+    width: 100%;
+  }
+}
+
+
+/* ===================== TABLE STYLING ===================== */
+.table-container {
+  margin: 0 20px 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.residents-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.residents-table th,
+.residents-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.residents-table th {
+  background: #03144e;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.residents-table tr:hover {
+  background: #f3f6ff;
+}
+
+.profile-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===================== TABLE SECTION (SIDE BY SIDE) ===================== */
+.table-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 20px 30px;
+}
+
+/* Left table (main deleted) */
+.main-table {
+  flex: 3; /* larger width */
+}
+
+/* Right table (recent deleted) */
+.recent-table {
+  flex: 1; /* narrower column */
+  max-width: 295px;
+  height: 150%;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
+  padding: 10px;
+    /* ✅ Add a clear border */
+  border: 2px solid #031f5c;
+}
+
+
+/* Recent table title */
+.recent-table h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #03144e;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Recent table inner design */
+.recent-table-inner {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.recent-table-inner th,
+.recent-table-inner td {
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.recent-table-inner th {
+  background: #2563eb;
+  color: #fff;
+}
+
+.recent-table-inner tr:hover {
+  background: #f3f6ff;
+}
+
+/* Responsive (stack tables on small screens) */
+@media (max-width: 900px) {
+  .table-section {
+    flex-direction: column;
+  }
+
+  .recent-table {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.page-header ion-back-button {
+  margin-right: 10px;
+}

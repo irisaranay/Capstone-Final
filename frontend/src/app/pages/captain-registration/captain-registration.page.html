@@ -1,0 +1,269 @@
+    <ion-content [fullscreen]="true" class="ion-padding">
+
+      <ng-container *ngIf="!loadingUsers; else loadingTemplate">
+
+        <div class="page-wrapper">
+
+ <!-- LEFT PANEL -->
+<div class="left-container" style="position: relative;">
+  <h3 class="panel-title">Search Residents</h3>
+
+  <!-- Name search -->
+  <ion-item class="search-item" lines="none">
+    <ion-icon name="search-outline" slot="start"></ion-icon>
+    <ion-label position="stacked">Full Name</ion-label>
+    <ion-input
+      [(ngModel)]="fullName"
+      (ionInput)="onSearchName($event)"
+      placeholder="Type to search name...">
+    </ion-input>
+  </ion-item>
+
+  <!-- Suggestions dropdown -->
+  <div *ngIf="suggestions.length > 0" class="suggestions">
+    <div 
+      *ngFor="let s of suggestions"
+      (click)="selectName(s)"
+      class="suggestion-item"
+    >
+      {{ s }}
+    </div>
+  </div>
+
+  <!-- Selected User Preview -->
+  <div *ngIf="selectedUserPreview" class="user-preview">
+    <div class="user-header">
+      <div class="user-name">
+        <h3>{{ selectedUserPreview.first_name }} {{ selectedUserPreview.middle_name || '' }} {{ selectedUserPreview.last_name }}</h3>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <div class="info-item">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>{{ selectedUserPreview.gender }}</span>
+      </div>
+      <div class="info-item">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>{{ selectedUserPreview.dob | date:'MMMM d, y' }}</span>
+      </div>
+      <div class="info-item">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>{{ selectedUserPreview.purok }}</span>
+      </div>
+      <div class="info-item">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>{{ selectedUserPreview.status }}</span>
+      </div>
+      <div class="info-item">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>{{ selectedUserPreview.number_of_years}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+          <!-- RIGHT PANEL -->
+          <div class="right-container">
+
+            <!-- ====== HEADER + FILTER ROW ====== -->
+            <div class="header-filter-row">
+              <h3 class="table-title">Registrations Table</h3>
+              <div class="filter-row">
+                <div class="filter-item">
+                  <ion-label>Gender</ion-label>
+                  <select [(ngModel)]="searchGender" (change)="updatePagination()">
+                    <option value="">All</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+                <div class="filter-item">
+                  <ion-label>Purok</ion-label>
+                  <select [(ngModel)]="searchPurok" (change)="updatePagination()">
+                    <option value="">All</option>
+                    <option value="Gumamela">Gumamela</option>
+                    <option value="Mangga">Mangga</option>
+                    <option *ngFor="let p of purokList" [value]="p">{{ p }}</option>
+                  </select>
+                </div>
+                
+              </div>
+            </div>
+
+           <div class="table-container">
+  <table class="status-table">
+    <thead>
+      <tr>
+        <th>Photo</th>
+        <th>Full Name</th>
+        <th>Contact</th>
+        <th>Gender</th>
+        <th>Purok</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+  </table>
+  <div class="table-body-wrapper">
+    <table class="status-table">
+      <tbody>
+        <tr *ngFor="let user of paginatedUsers" (click)="openUserModal(user)">
+          <td>
+            <img *ngIf="user.photo" [src]="'data:image/png;base64,' + user.photo" alt="User Photo" width="50" height="50">
+            <span *ngIf="!user.photo">No Photo</span>
+          </td>
+          <td>{{ user.first_name }} {{ user.last_name }}</td>
+          <td>{{ user.contact }}</td>
+          <td>{{ user.gender }}</td>
+          <td>{{ user.purok }}</td>
+          <td>{{ user.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+            <!-- PAGINATION -->
+            <div class="pagination" *ngIf="filteredUsersList.length > 0">
+              <div class="pagination-left">
+                <span>{{ filteredUsersList.length }} items</span>
+              </div>
+              <div class="pagination-right">
+                <span>Rows per Page:</span>
+                <select [(ngModel)]="rowsPerPage" (change)="updatePagination()">
+                  <option *ngFor="let option of rowsOptions" [value]="option">{{ option }}</option>
+                </select>
+                <span>{{ startItem }}–{{ endItem }} of {{ filteredUsersList.length }}</span>
+                <ion-icon name="chevron-back-outline"
+                          [class.disabled]="currentPage === 1 || rowsPerPage === 'All'"
+                          (click)="prevPage()"></ion-icon>
+                <ion-icon name="chevron-forward-outline"
+                          [class.disabled]="currentPage === totalPages || rowsPerPage === 'All'"
+                          (click)="nextPage()"></ion-icon>
+              </div>
+            </div>
+
+          </div> <!-- end right-container -->
+
+        </div> <!-- end page-wrapper -->
+
+      </ng-container>
+
+      <!-- LOADING TEMPLATE -->
+      <ng-template #loadingTemplate>
+        <div class="loading-center-wrapper">
+          <div class="loading-center">
+            <ion-spinner name="crescent" color="primary"></ion-spinner>
+            <p>Loading users...</p>
+          </div>
+        </div>
+      </ng-template>
+
+      <!-- ===================== USER MODAL ===================== -->
+      <ion-modal [isOpen]="showUserModal" (didDismiss)="closeUserModal()" class="custom-user-modal" [backdropDismiss]="false">
+        <ng-template>
+          <div class="modal-container">
+
+            <button class="close-btn" (click)="closeUserModal()">✕</button>
+
+            <div class="top-section">
+
+              <div class="left-photo">
+                <img *ngIf="selectedUser?.photo" [src]="'data:image/png;base64,' + selectedUser.photo" class="profile-pic">
+              </div>
+
+              <div class="middle-info">
+                <h1 class="fullname">{{ selectedUser?.first_name }} {{ selectedUser?.middle_name }} {{ selectedUser?.last_name }}</h1>
+                <span class="gender-pill">{{ selectedUser?.gender }}</span>
+                <p class="status-text">Status: <strong>{{ selectedUser?.status }}</strong></p>
+              </div>
+
+              <div class="button-column" *ngIf="selectedUser?.status === 'Pending'">
+             <ion-button size="small" color="success"
+  (click)="openApproveModal(selectedUser); $event.stopPropagation()">
+  Approve
+</ion-button>
+
+<ion-button size="small" color="danger"
+  (click)="openRejectModal(selectedUser.id); $event.stopPropagation()">
+  Reject
+</ion-button>
+
+              </div>
+
+            </div>
+
+            <div class="details-grid">
+            <div class="detail-row">
+                <ion-icon name="location-outline"></ion-icon>
+                <span>Purok:</span>
+                <p>{{ selectedUser?.purok }}</p>
+              </div>
+            <div class="detail-row">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Civil Status:</span>
+                <p>{{ selectedUser?.civil_status }}</p>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>Birthdate:</span>
+                <p>{{ selectedUser?.dob }}</p>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="location-outline"></ion-icon>
+                <span>Place of Birth:</span>
+                <p>{{ selectedUser?.place_of_birth }}</p>
+              </div>
+              <div class="detail-row">
+                <ion-icon name="call-outline"></ion-icon>
+                <span>Contact:</span>
+                <p>{{ selectedUser?.contact }}</p>
+              </div>
+            </div>
+
+          </div>
+        </ng-template>
+      </ion-modal>
+
+      <!-- ===================== REJECT MODAL ===================== -->
+      <ion-modal [isOpen]="showRejectModal" (ionModalDidDismiss)="cancelReject()" class="reject-modal" class="custom-reject-modal" [backdropDismiss]="false">
+        <ng-container *ngIf="showRejectModal">
+          <div class="modal-content">
+            <h2>Are you sure you want to reject this registration?</h2>
+            <p>Please select or type a reason for rejection:</p>
+
+            <ion-checkbox [(ngModel)]="rejectionReasons.noID">No valid ID uploaded</ion-checkbox>
+            <ion-checkbox [(ngModel)]="rejectionReasons.blurryPhoto">Blurry or unclear profile photo</ion-checkbox>
+            <ion-checkbox [(ngModel)]="rejectionReasons.wrongZone">Wrong address / zone</ion-checkbox>
+            <ion-checkbox [(ngModel)]="rejectionReasons.duplicate">Duplicate account</ion-checkbox>
+            <ion-checkbox [(ngModel)]="rejectionReasons.notFound">Not found in verified purok list</ion-checkbox>
+
+            <ion-item>
+              <ion-label>Other:</ion-label>
+              <ion-input [(ngModel)]="rejectionReasons.other"></ion-input>
+            </ion-item>
+
+            <div class="modal-actions">
+              <ion-button color="danger" (click)="confirmReject()">Reject & Notify</ion-button>
+              <ion-button (click)="cancelReject()">Cancel</ion-button>
+            </div>
+          </div>
+        </ng-container>
+      </ion-modal>
+
+      <ion-modal [isOpen]="showApproveModal" (ionModalDidDismiss)="cancelApprove()" class="custom-approve-modal" [backdropDismiss]="false">
+  <ng-container *ngIf="showApproveModal">
+    <div class="modal-content">
+      <h2>Confirm Approval</h2>
+      <p>Are you sure you want to approve <strong>{{ selectedApproveUser?.first_name }} {{ selectedApproveUser?.last_name }}</strong>?</p>
+      <div class="modal-actions">
+        <ion-button color="primary" (click)="confirmApprove()">Yes</ion-button>
+        <ion-button color="medium" (click)="cancelApprove()">Cancel</ion-button>
+      </div>
+    </div>
+  </ng-container>
+</ion-modal>
+
+
+    </ion-content>
+ 

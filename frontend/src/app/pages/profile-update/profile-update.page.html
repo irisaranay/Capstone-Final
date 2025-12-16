@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Profile Update Requests</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-spinner *ngIf="loading" style="display: block; margin: 20px auto;"></ion-spinner>
+
+  <ion-card *ngFor="let update of pendingUpdates">
+    <ion-card-header>
+      <ion-card-title>{{ getFullName(update) }}</ion-card-title>
+      <ion-card-subtitle>Status: {{ update.status || 'Pending' }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="comparison-grid" style="display: flex; gap: 20px;">
+        <div class="column old">
+          <h4>Current / Old</h4>
+          <p><strong>Date of Birth:</strong> {{ update.applied_updates['dob'] ? (update.applied_updates['dob'] | date:'mediumDate') : '-' }}</p>
+          <p><strong>Gender:</strong> {{ update.applied_updates['gender'] || '-' }}</p>
+          <p><strong>Civil Status:</strong> {{ update.applied_updates['civil_status'] || '-' }}</p>
+          <p *ngIf="update.applied_updates['photo']">
+            <strong>Photo:</strong>
+            <img [src]="update.applied_updates['photo']" width="80" />
+          </p>
+          <p><strong>Contact:</strong> {{ update.applied_updates['contact'] || '-' }}</p>
+        </div>
+
+        <div class="column new">
+          <h4>Pending / New</h4>
+          <p><strong>Date of Birth:</strong> {{ update.pending_updates['dob'] ? (update.pending_updates['dob'] | date:'mediumDate') : '-' }}</p>
+          <p><strong>Gender:</strong> {{ update.pending_updates['gender'] || '-' }}</p>
+          <p><strong>Civil Status:</strong> {{ update.pending_updates['civil_status'] || '-' }}</p>
+          <p *ngIf="update.pending_updates['photo']">
+            <strong>Photo:</strong>
+            <img [src]="update.pending_updates['photo']" width="80" />
+          </p>
+          <p><strong>Contact:</strong> {{ update.pending_updates['contact'] || '-' }}</p>
+        </div>
+      </div>
+    </ion-card-content>
+
+    <div class="card-footer-buttons" style="display: flex; gap: 10px; padding: 0 16px 16px;">
+      <ion-button expand="block" color="success" (click)="reviewUpdate(update.request_id, true)">Approve</ion-button>
+      <ion-button expand="block" color="danger" (click)="reviewUpdate(update.request_id, false)">Reject</ion-button>
+    </div>
+  </ion-card>
+
+  <ion-text *ngIf="pendingUpdates.length === 0 && !loading">
+    <p style="text-align: center; margin-top: 20px;">No pending profile update requests.</p>
+  </ion-text>
+
+</ion-content>

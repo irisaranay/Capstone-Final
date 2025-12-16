@@ -1,0 +1,284 @@
+
+/* ===================== TOP BAR (Search + Filters) ===================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  margin: 20px 30px 18px; /* lower margin to give space below topnav */
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Search container =========================================== */
+.search-container {
+  position: relative;
+  width: 780px; /* or any size */
+  min-width: 200px;
+  margin-left: auto; /* <<< KEEPS IT ON THE RIGHT ALWAYS */
+}
+
+
+
+
+.search-container input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border-radius: 20px;
+  border: 2px solid #2563eb;
+  outline: none;
+  font-size: 15px;
+  background-color: #fff;
+  color: #000;
+  transition: 0.2s;
+}
+
+.search-container input:focus {
+  box-shadow: 0 0 5px #2563eb;
+}
+
+.search-container .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #2563eb;
+  pointer-events: none;
+}
+
+/* Filters group (tight beside the search bar) ================ */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* just right spacing */
+  margin-right: 10;
+}
+
+.filter-group select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-group select:hover {
+  border-color: #2563eb;
+}
+
+.page-header {
+  display: flex;
+  align-items: center; /* vertically center both */
+  gap: 8px; /* spacing between back button and text, adjust as needed */
+}
+
+.page-header ion-back-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  --icon-size: 20px; /* adjust arrow size */
+}
+
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .filter-group {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .filter-group select {
+    width: 32%;
+  }
+}
+
+
+/* ===================== MAIN LAYOUT ===================== */
+.main-layout {
+  display: flex;
+  gap: 16px;
+  margin: 0 16px 20px 16px;
+}
+
+/* Left Table */
+.table-section {
+  flex: 0.65;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(22, 0, 0, 0.332);
+  overflow-x: auto;
+}
+
+/* Table styling */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history-table th {
+  background: #03144e;
+  color: #fff;
+  padding: 12px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.history-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.history-table tr:hover {
+  background: #f5f7fa;
+}
+
+/* Status colors */
+.status-success { color: #28a745; font-weight: bold; }
+.status-reject { color: #dc3545; font-weight: bold; }
+
+/* ===================== RIGHT SIDE: PUROK STATS (Matched Style) ===================== */
+.purok-stats-container {
+  flex: 0.35; /* slightly larger to balance look */
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(27, 1, 1, 0.455);
+ 
+}
+
+.purok-stats-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #03144e;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Table (aligned like main table) */
+.purok-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.purok-table th {
+  background: #021c71;
+  color: #fff;
+  padding: 12px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.purok-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  vertical-align: middle;
+  background: #fff;
+}
+
+/* Progress container aligns with text */
+.progress-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Progress bar aligned with header cell width */
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: #e6e6e6;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #dcdcdc;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  transition: width 0.4s ease;
+  border-radius: 5px;
+}
+
+.percent-text {
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Hover effect same as left table */
+.purok-table tr:hover td {
+  background: #f5f7fa;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .main-layout {
+    flex-direction: column;
+  }
+  .purok-stats-container {
+    width: 100%;
+  }
+}
+
+
+
+
+
+
+/* ===================== REASON BUTTON ===================== */
+.reason-btn {
+  background: #dc3545;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.reason-btn:hover {
+  background: #b02a37;
+}
+/* Icons Overlay for right-side summary cards */
+.card-icon {
+  position: absolute;
+  font-size: 60px; /* adjust size */
+  opacity: 0.5;   /* faded look */
+  top: 10px;
+  right: 10px;
+  z-index: 0;
+}
+
+/* Make text white */
+ion-card.summary h3,
+ion-card.summary p {
+  color: #fff;
+  z-index: 1; /* ensure text is above icon */
+}
+
+
+.cards-section ion-card ion-icon.card-icon {
+  position: absolute;
+  font-size: 80px;
+  top: -10px;
+  right: -10px;
+  opacity: 0.2;
+  color: inherit; /* icon uses card color */
+}

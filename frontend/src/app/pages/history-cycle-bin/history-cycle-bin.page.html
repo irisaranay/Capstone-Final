@@ -1,0 +1,134 @@
+    <!-- ===================== PAGE CONTENT ===================== -->
+    <ion-content [fullscreen]="true" class="ion-padding">
+
+      <div class="page-header">
+  <ion-back-button defaultHref="/history-admin"></ion-back-button>
+  <span class="header-title">Recycle Bin</span>
+</div>
+
+      <!-- ===================== SEARCH + FILTER BAR ===================== -->
+      <div class="top-bar">
+        <!-- Search Bar -->
+        <div class="search-container">
+          <input
+            type="text"
+            placeholder="Search residents..."
+            [(ngModel)]="filterSearch"
+            (input)="currentPage = 0" />
+          <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="date-filter-container">
+          <label for="dateFilter">Date:</label>
+          <input
+            id="dateFilter"
+            type="date"
+            [(ngModel)]="dateFilter"
+            (change)="onDateChange()"
+          />
+        </div>
+
+        <div class="filter-group">
+          <select [(ngModel)]="typesFilter">
+            <option value="random">Types: All</option>
+            <option value="Request">Request</option>
+            <option value="Registration">Registration</option>
+          </select>
+
+          <select [(ngModel)]="genderFilter">
+            <option value="all">Gender: All</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+          </select>
+
+          <select [(ngModel)]="purokFilter">
+            <option value="all">Purok: All</option>
+            <option value="Centro">Centro</option>
+            <option value="Gumamela">Gumamela</option>
+            <option value="Lubi">Lubi</option>
+            <option value="Tagaytay">Tagaytay</option>
+            <option value="Tabok">Tabok</option>
+            <option value="Sapa">Sapa</option>
+            <option value="Mangga">Mangga</option>
+          </select>
+        </div>
+      </div>
+
+      
+     <!-- ===================== RESIDENTS TABLE SECTION ===================== -->
+<div class="table-section">
+  <!-- LEFT TABLE: Main Deleted List -->
+  <div class="table-container main-table">
+    <h3>Deleted Records</h3>
+    <table class="residents-table">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Profile</th>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Purok</th>
+          <th>Date</th>
+          <th>Types</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let resident of filteredResidents(); let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>
+            <img
+              [src]="resident.photo || 'assets/default-avatar.png'"
+              class="profile-pic"
+              alt="Resident Photo" />
+          </td>
+          <td>{{ resident.name }}</td>
+          <td>{{ resident.gender }}</td>
+          <td>{{ resident.purok }}</td>
+          <td>{{ resident.date | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ resident.type }}</td>
+          <td>
+            <ion-button fill="outline" color="danger" size="small">
+              Restore
+            </ion-button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RIGHT TABLE: Recent Deleted (portrait style) -->
+ <div class="table-container recent-table">
+  <div class="recent-table-header">
+    <h3>Recently Deleted</h3>
+    <span class="recent-count">
+      {{ recentResidents().length }} item{{ recentResidents().length !== 1 ? 's' : '' }}
+    </span>
+  </div>
+
+  <div class="recent-table-scroll">
+    <table class="recent-table-inner">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Name</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of recentResidents(); let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.date | date: 'yyyy-MM-dd' }}</td>
+        </tr>
+
+        <tr *ngIf="recentResidents().length === 0">
+          <td colspan="3">No recent deletions today</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

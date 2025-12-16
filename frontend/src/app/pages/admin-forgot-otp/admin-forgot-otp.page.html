@@ -1,0 +1,57 @@
+<!-- ✅ NO ion-header -->
+
+<ion-content [fullscreen]="true" class="otp-bg">
+
+  <!-- ✅ Overlay -->
+  <div class="overlay"></div>
+
+  <!-- ✅ OTP Card -->
+  <div class="otp-wrapper">
+
+    <h2 class="title ion-text-center">Enter OTP</h2>
+    <p class="subtitle ion-text-center">
+      Enter the 6-digit OTP sent to your registered number.
+    </p>
+
+    <!-- OTP Boxes -->
+    <div class="otp-box-wrapper">
+  <div class="otp-box" *ngFor="let box of otpBoxes; let i = index">
+    <ion-input
+      class="otp-input"
+      type="text"
+      maxlength="1"
+      inputmode="numeric"
+      [value]="otpBoxes[i]"
+      (ionInput)="onOtpInput($event, i)"
+    ></ion-input>
+  </div>
+</div>
+
+    <!-- Submit Button -->
+    <ion-button
+      expand="block"
+      class="ion-margin-top"
+      (click)="submitOtp()"
+      [disabled]="otpBoxes.join('').length !== 6"
+      color="primary"
+    >
+      Verify OTP
+    </ion-button>
+
+    <!-- ✅ Back Button -->
+    <div class="back-login ion-text-center ion-margin-top">
+      <ion-button
+        fill="clear"
+        color="primary"
+        size="small"
+        class="back-btn"
+        (click)="goBack()"
+      >
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Back
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

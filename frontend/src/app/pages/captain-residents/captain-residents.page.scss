@@ -1,0 +1,447 @@
+/* ===================== GLOBAL ===================== */
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f9fafb;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  font-size: 16px;
+  padding: 0;
+}
+
+ion-content {
+  padding: 0;
+  background: #f9fafb;
+}
+
+/* ===================== PROFILE SECTION ===================== */
+/* ===================== PROFILE CARD ===================== */
+.profile-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15); /* ✅ stronger shadow */
+  padding: 50px 70px;
+  width: 95%;
+  min-height: 700px; /* taller for Others section */
+  margin: 20px auto;
+  box-sizing: border-box;
+  transition: box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18); /* 🔹 smooth hover depth */
+}
+
+/* LEFT COLUMN */
+.left-column {
+  flex: 0 0 38%;
+  text-align: center;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 40px;
+}
+
+.profile-picture {
+  width: 150px;
+  height: 150px;
+  border-radius: 3%; /* small rounded corners instead of circle */
+  overflow: hidden;
+  border: 4px solid white;
+  margin: 0 auto 15px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.15);
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  margin: 0;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.edit-icon-btn {
+  margin: 0;
+  padding: 0;
+}
+
+/* Resident role */
+.resident-role {
+  color: green;       /* ✅ green */
+  font-style: italic; /* ✅ italic */
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Section titles like "Basic Information" and "Contact Information" */
+.section-title {
+  font-size: 12px;
+  color: #6b7280; /* gray */
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-left: 0; /* aligned to left of labels */
+}
+
+/* Add horizontal line below section title */
+hr {
+  border: none;
+  border-top: 1px solid #04225f;
+  margin-bottom: 12px;
+}
+
+/* Grid layout for labels & values */
+.info-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr; /* label fixed width, value takes remaining space */
+  row-gap: 12px; /* spacing between rows */
+  column-gap: 16px;
+  font-size: 14px;
+  color: #003c9b; /* dark gray for values */
+}
+
+.info-label {
+  text-align: left;
+  color: #6b7280; /* gray */
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.info-value {
+  font-size: 15px;
+  color: #111827;
+  padding-left: 4px;
+}
+
+/* Extra spacing for Contact Information section */
+.contact-section {
+  margin-top: 30px; /* ✅ visually separate from Basic Information */
+}
+
+/* Add spacing between icon and text */
+.info-label ion-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+  color: #2563eb; /* optional: blue icons */
+  font-size: 16px;
+}
+
+/* ===================== RIGHT COLUMN ===================== */
+.right-column {
+  flex: 0 0 55%;
+  padding-left: 30px; /* space from left column */
+  display: flex;
+  flex-direction: column;
+  max-height: 600px; /* scrollable area */
+  overflow-y: auto;
+}
+
+/* Label */
+.activity-label {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1e293b;
+}
+
+/* Tab container */
+.activity-tabs {
+  display: flex;
+  position: relative;
+  border-bottom: 2px solid #e5e7eb;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+/* Individual tab */
+.activity-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  cursor: pointer;
+  font-weight: 500;
+  color: #6b7280; /* inactive color */
+  transition: color 0.3s ease;
+  
+}
+
+.activity-tab.active {
+  color: #2563eb; /* active color */
+}
+
+/* Sliding indicator */
+.tab-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 50%; /* half of container for 2 tabs */
+  height: 2px;
+  background-color: #2563eb;
+  transition: transform 0.3s ease;
+}
+
+/* Tab content */
+.activity-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Each activity item */
+.activity-item {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Row for document type and arrow */
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Document type text */
+.activity-header p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 15px;
+  color: #111;
+}
+
+/* Arrow styling */
+.activity-arrow {
+  font-size: 18px;
+  color: #007bff;
+  transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when expanded */
+.activity-item.expanded .activity-arrow {
+  transform: rotate(180deg);
+}
+
+/* Purpose text hidden by default */
+.activity-purpose {
+  display: none;
+  margin-top: 0.5rem;
+  font-size: 14px;
+  color: #555;
+  padding-left: 0.5rem;
+}
+
+/* Show purpose when expanded */
+.activity-item.expanded .activity-purpose {
+  display: block;
+}
+
+/* Loading container */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--ion-color-medium);
+}
+
+.loading-container p {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Scrollable content inside modal */
+.resident-profile-modal ion-content {
+  --overflow: auto;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+/* Close button style */
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  background: #ef4444; /* red button */
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease;
+  z-index: 100;
+}
+
+/* Details (Purpose, Status, Date) */
+.activity-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* vertical space between each line */
+  padding-top: 10px;
+}
+
+.activity-details p {
+  margin: 0;
+  font-weight: 400;   /* normal weight */
+  font-size: 14px;
+  color: #6b7280;     /* gray text for labels */
+  line-height: 1.5;   /* extra spacing between lines */
+}
+
+/* Status badge */
+.activity-details span {
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #fff;
+}
+
+/* Status colors */
+.status-pending {
+  background-color: #facc15; /* yellow */
+  color: #111; /* dark text */
+}
+.status-approved {
+  background-color: #2563eb; /* blue */
+}
+.status-completed {
+  background-color: #16a34a; /* green */
+}
+.status-cancelled {
+  background-color: #ef4444; /* red */
+}
+.status-for-print {
+  background-color: #8b5cf6; /* purple */
+}
+
+/* Each activity item */
+.activity-item {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 1rem;
+  padding: 16px 20px;
+
+  /* 🔥 Card shadow */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Optional: smooth hover effect */
+.activity-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* ===================== OTHERS SECTION ===================== */
+.others-section {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.others-section .section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.others-section hr {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.others-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+  padding: 8px 0;
+}
+
+.other-card {
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.other-picture {
+  width: 60px;
+  height: 60px;
+  border-radius: 3%;
+  overflow: hidden;
+  margin-bottom: 6px;
+  border: 2px solid #2563eb;
+}
+
+.other-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.other-name {
+  font-size: 12px;
+  color: #374151;
+  word-break: break-word;
+}
+
+.clickable-photo {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.photo-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.photo-preview-img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}

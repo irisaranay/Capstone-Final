@@ -1,0 +1,105 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>View Information</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding" *ngIf="profile">
+  <div class="profile-container">
+
+    <!-- NAME -->
+    <h2 class="profile-name">
+      <span *ngIf="!isEditing">{{ profile.first_name }} {{ profile.last_name }}</span>
+      <ion-item *ngIf="isEditing">
+        <ion-input placeholder="First Name" [(ngModel)]="profile.first_name" name="first_name"></ion-input>
+        <ion-input placeholder="Last Name" [(ngModel)]="profile.last_name" name="last_name"></ion-input>
+      </ion-item>
+    </h2>
+
+    <!-- ROLE -->
+    <p class="profile-role" style="color: blue;">
+      Barangay Health Worker
+    </p>
+
+    <!-- PROFILE DETAILS CARD -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Profile Details</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-list lines="none">
+
+          <!-- Birthday -->
+          <ion-item>
+            <ion-icon name="calendar-outline" slot="start"></ion-icon>
+            <ion-label>Birthday:</ion-label>
+            <span *ngIf="!isEditing">{{ profile.dob | date:'longDate' }}</span>
+            <ion-input *ngIf="isEditing" type="date" [(ngModel)]="profile.dob" name="dob" (ionChange)="age = calculateAge(profile.dob)"></ion-input>
+          </ion-item>
+
+          <!-- Age -->
+          <ion-item>
+            <ion-icon name="happy-outline" slot="start"></ion-icon>
+            <ion-label>Age:</ion-label>
+            <ion-text>{{ age }}</ion-text>
+          </ion-item>
+
+          <!-- Gender -->
+          <ion-item>
+            <ion-icon name="male-female-outline" slot="start"></ion-icon>
+            <ion-label>Gender:</ion-label>
+            <span *ngIf="!isEditing">{{ profile.gender }}</span>
+            <ion-input *ngIf="isEditing" [(ngModel)]="profile.gender" name="gender"></ion-input>
+          </ion-item>
+
+          <!-- Civil Status -->
+          <ion-item>
+            <ion-icon name="male-female-outline" slot="start"></ion-icon>
+            <ion-label>Civil Status:</ion-label>
+            <span *ngIf="!isEditing">{{ profile.civil_status }}</span>
+            <ion-input *ngIf="isEditing" [(ngModel)]="profile.civil_status" name="civil_status"></ion-input>
+          </ion-item>
+
+          <!-- Purok -->
+          <ion-item>
+            <ion-icon name="home-outline" slot="start"></ion-icon>
+            <ion-label>Purok:</ion-label>
+            <span *ngIf="!isEditing">{{ profile.purok }}</span>
+            <ion-input *ngIf="isEditing" [(ngModel)]="profile.purok" name="purok"></ion-input>
+          </ion-item>
+
+          <!-- Contact -->
+          <ion-item>
+            <ion-icon name="call-outline" slot="start"></ion-icon>
+            <ion-label>Contact Number:</ion-label>
+            <span *ngIf="!isEditing">{{ profile.contact }}</span>
+            <ion-input *ngIf="isEditing" [(ngModel)]="profile.contact" name="contact"></ion-input>
+          </ion-item>
+
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ACTION BUTTON -->
+    <div class="action-buttons">
+      <ion-button expand="block" color="secondary" *ngIf="!isEditing" (click)="editProfile()">Edit Profile</ion-button>
+      <!-- EDIT MODE -->
+  <!-- EDIT MODE -->
+  <div class="edit-actions" *ngIf="isEditing">
+    <ion-button
+      expand="block"
+      color="medium"
+      (click)="cancelEdit()">
+      Cancel
+    </ion-button>
+      <ion-button expand="block" color="primary" *ngIf="isEditing" (click)="saveProfile()">Save</ion-button>
+    </div>
+    </div>
+  </div>
+</ion-content>

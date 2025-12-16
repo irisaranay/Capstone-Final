@@ -1,0 +1,720 @@
+/* ===================== GLOBAL ===================== */
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f9fafb;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 250px;
+  background: #03144e;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  transition: width 0.3s ease, padding 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+.sidebar.collapsed {
+  width: 0;
+  padding: 0;
+}
+
+/* Sidebar header */
+.menu-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  height: 220px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  z-index: 1;
+}
+.menu-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/consolacion.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) brightness(0.6);
+  z-index: 0;
+}
+.menu-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Logo */
+.logo-img {
+  position: relative;
+  z-index: 2;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.2px;
+  border: 0.1px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+.sidebar.collapsed .logo-img {
+  width: 50px;
+  height: 50px;
+}
+.logo-text {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+}
+.sidebar.collapsed .logo-text {
+  display: none;
+}
+
+/* Sidebar menu */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0;
+}
+.menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.menu li ion-icon {
+  font-size: 22px;
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+.menu li:hover,
+.menu li.active {
+  background: rgba(37, 99, 235, 0.9);
+  color: #fff;
+  transform: translateX(3px);
+}
+.menu li:hover ion-icon,
+.menu li.active ion-icon {
+  color: #fff;
+}
+.sidebar.collapsed .menu li span {
+  display: none;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  font-size: 16px;
+  padding: 0;
+}
+
+ion-content {
+  padding: 20px 28px;
+}
+
+/* ===================== TOP NAV ===================== */
+/* Top nav header */
+ion-header.topnav {
+  background: #2563eb;
+  height: 80px;
+  display: flex;
+  justify-content: space-between; /* left and right sections */
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Left section (icon + title) */
+.topnav-left {
+  display: flex; /* horizontal alignment */
+  align-items: center;
+  gap: 12px; /* space between icon and title */
+}
+
+/* Menu icon */
+.menu-toggle {
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Title */
+.topnav-title {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Right section */
+.topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Date text */
+.date-text {
+  color: #fff; /* white text */
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Notification badge text============================================================ */
+.notification-wrapper ion-badge {
+  color: #fff; /* white text */
+  font-weight: bold;
+}
+
+/* Notification button and icon */
+.notification-wrapper ion-button {
+  position: relative;
+  color: white; /* icon white */
+}
+
+/* Badge styling */
+.notification-wrapper ion-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 0.7rem;
+}
+
+/* === Notifications Dropdown (Clean Style) === */
+.notifications-dropdown.clean-style {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1000;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header section */
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f7f9fb;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.notif-header h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.notif-count {
+  background: #f60303;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Individual notification */
+.notif-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  transition: background 0.3s;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.notif-item:hover {
+  background: #f5f7fa;
+}
+
+/* Avatar */
+.notif-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+/* Text content */
+.notif-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.notif-content strong {
+  color: #000;
+}
+
+.notif-content small {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* No notifications */
+.no-notif {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* ===================== NOTIFICATION DROPDOWN ===================== */
+.notification-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 40px;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 1000;
+  display: none;
+}
+
+.notification-dropdown.show {
+  display: block;
+}
+
+/* === Header === */
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f7f9fb;
+  border-bottom: 1px solid #e3e3e3;
+  font-weight: 600;
+}
+
+.notif-count {
+  background: #ff0004;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Scrollable content inside */
+.notification-content {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px 0;
+}
+
+.no-notif {
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  font-size: 14px;
+  color: #888;
+}
+
+/* Notification item */
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  opacity: 1;
+  transform: none;
+  transition: background 0.2s ease;
+}
+
+.notif-item:hover {
+  background: #f5f7fa;
+}
+
+.notif-photo-wrapper {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+  .notif-user-photo {
+  width: 40px;              /* must be equal */
+  height: 40px;             /* must be equal */
+  object-fit: cover;        /* fills the box without stretching */
+  margin-right: 0.8rem;    
+  border-radius: 50%;       /* makes it perfectly circular */
+  border: 2px solid #ccc;  
+  display: inline-block;    
+  vertical-align: middle;   
+}
+
+/* === Text Content === */
+.notif-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.notif-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.3;
+}
+
+.notif-content small {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.notif-content strong {
+  color: #000;
+}
+
+/* Show state (only toggles visibility, not DOM destroy) */
+.notification-dropdown.show {
+  max-height: 350px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+/* Smooth scrollbar */
+.notification-content::-webkit-scrollbar {
+  width: 6px;
+}
+.notification-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+
+.notif-header h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+
+/* ===================== TOP BAR (Search + Filters) ===================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 20px 18px; /* lower margin to give space below topnav */
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Search container =========================================== */
+.search-container {
+  position: relative;
+  flex-grow: 1; /* expand wide until filters */
+  min-width: 250px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border-radius: 20px;
+  border: 2px solid #2563eb;
+  outline: none;
+  font-size: 15px;
+  background-color: #fff;
+  color: #000;
+  transition: 0.2s;
+}
+
+.search-container input:focus {
+  box-shadow: 0 0 5px #2563eb;
+}
+
+.search-container .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #2563eb;
+  pointer-events: none;
+}
+
+/* Filters group (tight beside the search bar) ================ */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* just right spacing */
+}
+
+.filter-group select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-group select:hover {
+  border-color: #2563eb;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .filter-group {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .filter-group select {
+    width: 32%;
+  }
+}
+
+
+/* ===================== TABLE STYLING ===================== */
+.table-container {
+  margin: 0 20px 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.residents-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.residents-table th,
+.residents-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.residents-table th {
+  background: #03144e;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.residents-table tr:hover {
+  background: #f3f6ff;
+}
+
+.user-photo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+/* ===================== ACTION BUTTONS ===================== */
+/* Center the button horizontally and vertically in the Actions column */
+.action-buttons {
+  display: flex;
+  justify-content: center; /* centers horizontally */
+  align-items: center;     /* centers vertically */
+  height: 100%;
+}
+
+/* Optional: style your View button a bit cleaner */
+.view-btn {
+  background-color: #007bff; /* blue button */
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.view-btn:hover {
+  background-color: #0056b3; /* darker blue on hover */
+}
+
+/* Optional: set consistent width for action column */
+.residents-table th:last-child,
+.residents-table td:last-child {
+  width: 200px; /* enough for View + icons */
+}
+
+
+
+/* ===================== PAGINATION ===================== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-right select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+.pagination-right ion-icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+.page-wrapper {
+  display: flex;
+  gap: 1rem;
+}
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  color: #555;
+  font-weight: 500;
+  ion-spinner {
+    margin-bottom: 8px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/*==============modal============*/
+/* Wide modal for desktop and mobile */
+.resident-profile-modal .modal-wrapper {
+  width: 90% !important;       /* wider modal */
+  max-width: 1200px !important; /* limit max width */
+  height: 90% !important;      /* optional */
+  margin: 0 auto !important;   /* center horizontally */
+  top: 5% !important;          /* optional: small top margin */
+}
+
+/* Remove extra padding from content */
+.resident-profile-modal ion-content {
+  padding: 20px !important;    /* adjust as needed */
+  overflow-y: auto !important;
+}
+@media (min-width: 1200px) {
+  .resident-profile-modal .modal-wrapper {
+    width: 70% !important;  /* bigger on desktop */
+    max-width: 1400px !important;
+  }
+}
+.user-photo {
+  width: 50px;
+  height: 50px;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+/* ===================== PAGINATION ===================== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #475569;
+
+  .pagination-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+    }
+
+    ion-icon {
+      font-size: 18px;
+      cursor: pointer;
+    }
+  }
+}
+
+/* Make rows clickable and cursor a pointer */
+.clickable-row {
+  cursor: pointer;
+
+  /* Optional: highlight row on hover */
+  &:hover {
+    background-color: rgba(0, 123, 255, 0.1); /* light blue hover effect */
+  }
+}
+
+ion-icon.disabled {
+  color: #b0b0b0 !important;   /* gray color */
+  pointer-events: none;        /* cannot click */
+  opacity: 0.5;                /* faded look */
+  cursor: not-allowed;         /* cursor */
+}

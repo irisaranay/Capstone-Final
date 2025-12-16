@@ -1,0 +1,71 @@
+<ion-content class="login-content" fullscreen>
+  <div class="background-overlay"></div>
+
+  <div class="login-wrapper centered">
+    <div class="login-container split-layout">
+      
+      <!-- Left Side - Welcome Message -->
+      <div class="welcome-side">
+        <h2 class="welcome-title">{{ getWelcomeMessage() }}</h2>
+        <p class="welcome-description">{{ getWelcomeDescription() }}</p>
+      </div>
+
+      <!-- Right Side - Login Form -->
+      <div class="form-side">
+        <div class="logo-circle">
+          <img src="assets/logo.jpg" alt="Logo" />
+        </div>
+
+        <h1 class="logo-title">BARANGAY CONNECT</h1>
+        <p class="subtext">Where request meets results</p>
+        <div class="divider"></div>
+
+        <form (submit)="login()">
+
+          <!-- Username -->
+          <ion-item class="custom-input">
+            <ion-label position="floating">Username</ion-label>
+            <ion-input
+              type="text"
+              [(ngModel)]="username"
+              name="username"
+              required>
+            </ion-input>
+            <ion-icon name="person-outline" slot="end"></ion-icon>
+          </ion-item>
+
+          <!-- Password -->
+          <ion-item class="custom-input" [ngClass]="{ 'input-focused': passwordFocused }">
+            <ion-label position="floating">Password</ion-label>
+            <ion-input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              required
+              (focus)="passwordFocused = true"
+              (blur)="passwordFocused = false">
+            </ion-input>
+            <ion-icon
+              slot="end"
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              (click)="togglePasswordVisibility()"
+              style="cursor: pointer">
+            </ion-icon>
+          </ion-item>
+
+          <!-- Remember Me / Forgot Password -->
+          <div class="checkbox-forgot-row">
+            <ion-item lines="none" class="checkbox-row">
+            </ion-item>
+            <a class="forgot-password" (click)="goToForgotPassword()">Forgot Password?</a>
+          </div>
+
+          <!-- Login Button -->
+          <ion-button expand="block" type="submit" class="ion-margin-top login-btn">
+            Login
+          </ion-button>
+        </form>
+      </div>
+    </div>
+  </div>
+</ion-content>

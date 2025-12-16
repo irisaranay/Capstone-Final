@@ -1,0 +1,34 @@
+<div class="layout">
+
+  <!-- SHOW SIDEBAR BASED ON ROLE -->
+  <!-- show sidebar only if role is loaded -->
+<app-sidebar 
+    *ngIf="showLayout && role === 'secretary'"
+    [(isSidebarCollapsed)]="isSidebarCollapsed"
+    [role]="role">
+</app-sidebar>
+
+<app-captain-sidebar
+    *ngIf="showLayout && role === 'captain'"
+    [(isSidebarCollapsed)]="isSidebarCollapsed"
+    [role]="role">
+</app-captain-sidebar>
+
+  <div class="content">
+
+    <app-topnav
+      *ngIf="showLayout"
+      [today]="today"
+      [notificationCount]="notificationCount"
+      [notifications]="notifications"
+      [title]="currentPageTitle"
+      (toggleSidebarEvent)="toggleSidebar()"
+      (handleNotificationClickEvent)="handleNotificationClick($event)">
+    </app-topnav>
+
+    <main class="page-container">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>

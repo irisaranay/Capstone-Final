@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <!-- Allow cleartext traffic for all domains (for testing) -->
+  <base-config cleartextTrafficPermitted="true">
+    <trust-anchors>
+      <certificates src="system"/>
+    </trust-anchors>
+  </base-config>
+
+  <!-- Explicitly allow your backend IP -->
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="true">54.206.87.227</domain>
+  </domain-config>
+</network-security-config>

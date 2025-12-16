@@ -1,0 +1,74 @@
+<div class="container" [class.sidebar-collapsed]="isSidebarCollapsed">
+
+    <ion-content [fullscreen]="true" class="ion-padding">
+
+      <!-- ===================== CARDS ===================== -->
+      <div class="cards-container">
+        <div class="card registrations" (click)="goToRegHistory()">
+          <div class="card-left">
+            <span class="card-value">{{ registrationCount }} total</span>
+            <span class="card-title">Registrations (All)</span>
+          </div>
+          <ion-icon name="people-outline" class="card-icon"></ion-icon>
+        </div>
+
+        <div class="card card-last-month" (click)="goToLastMonth()">
+          <div class="card-left">
+            <span class="card-value">{{ lastMonthCount }}</span>
+            <span class="card-title">Previous Request</span>
+          </div>
+          <ion-icon name="calendar-outline" class="card-icon"></ion-icon>
+        </div>
+
+        <div class="card card-cycle-bin" (click)="goToCycleBin()">
+          <div class="card-left">
+            <span class="card-value">{{ cycleBinCount }}</span>
+            <span class="card-title">Cycle Bin</span>
+          </div>
+          <ion-icon name="trash-outline" class="card-icon"></ion-icon>
+        </div>
+      </div>
+
+      <!-- ===================== RECENT TABLE ===================== -->
+      <div class="recent-section">
+        <h2>Recent Today</h2>
+
+        <ion-grid>
+          <ion-row class="table-header">
+            <ion-col>No.</ion-col>
+            <ion-col>Photo</ion-col>
+            <ion-col>Name</ion-col>
+            <ion-col>Purok</ion-col>
+            <ion-col>Type</ion-col>
+            <ion-col>Status</ion-col>
+            <ion-col>Action</ion-col>
+          </ion-row>
+
+          <ion-row *ngFor="let entry of recentToday; let i = index" class="table-row">
+  <ion-col>{{ i + 1 }}</ion-col>
+  <ion-col>
+    <img [src]="entry.photoUrl" alt="profile photo" class="profile-photo"/>
+  </ion-col>
+  <ion-col>{{ entry.name }}</ion-col>
+  <ion-col>{{ entry.purok }}</ion-col>
+  <ion-col>{{ entry.type }}</ion-col>
+  <ion-col>
+    <span [ngClass]="{
+      'status-pending': entry.status === 'Pending',
+      'status-approved': entry.status === 'Approved',
+      'status-rejected': entry.status === 'Rejected'
+    }">
+      {{ entry.status }}
+    </span>
+  </ion-col>
+  <ion-col>
+    <ion-button size="small" (click)="viewEntry(entry)">View</ion-button>
+  </ion-col>
+</ion-row>
+
+        </ion-grid>
+      </div>
+
+    </ion-content>
+
+</div>

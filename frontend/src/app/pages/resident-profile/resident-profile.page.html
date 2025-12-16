@@ -1,0 +1,223 @@
+<div class="container">
+  <main class="main-content">
+
+    <!-- Close Button -->
+    <button class="close-btn" (click)="closeModal()">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <ion-content [fullscreen]="true" class="profile-content">
+      <div class="profile-card" *ngIf="resident; else noData" >
+
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+
+          <!-- Profile Picture -->
+          <div class="profile-picture">
+            <img 
+              *ngIf="resident.photo" 
+              [src]="'data:image/png;base64,' + resident.photo" 
+              alt="Profile Photo" 
+              class="user-photo clickable-photo"
+    (click)="openPhotoPreview(resident.photo)"
+            />
+          </div>
+
+         <!-- Resident Name and Edit Icon (centered) -->
+<div class="resident-header">
+  <h2 class="resident-name">{{ resident.name }}</h2>
+</div>
+<p class="resident-role">{{ getRoleLabel(resident.role) }}</p>
+
+
+
+
+
+<!-- Basic Info -->
+<div class="info-section">
+  <div class="section-header">
+    <p class="section-title">Basic Information</p>
+
+  </div>
+
+  <hr>
+
+
+  <!-- DISPLAY MODE -->
+  <div class="info-grid" *ngIf="!isEditing">
+
+    <div class="info-label"><ion-icon name="calendar-outline"></ion-icon> Birth Date:</div>
+    <div class="info-value">{{ resident.birthDate }}</div>
+
+    <div class="info-label"><ion-icon name="location-outline"></ion-icon> Place of Birth:</div>
+    <div class="info-value">{{ resident.place_of_birth }}</div>
+
+    <div class="info-label"><ion-icon name="person-outline"></ion-icon> Civil Status:</div>
+    <div class="info-value">{{ resident.civilStatus || 'Single' }}</div>
+
+    <div class="info-label">
+      <ion-icon [name]="resident.gender === 'Female' ? 'female-outline' : 'male-outline'"></ion-icon> Gender:
+    </div>
+    <div class="info-value">{{ resident.gender || 'Male' }}</div>
+
+    <div class="info-label"><ion-icon name="home-outline"></ion-icon> Purok:</div>
+    <div class="info-value">{{ resident.purok }}</div>
+  </div>
+
+  <!-- EDIT MODE -->
+  <form *ngIf="isEditing" (ngSubmit)="saveChanges()" class="edit-form">
+    <ion-item>
+      <ion-label position="stacked">Birth Date</ion-label>
+      <ion-input [(ngModel)]="resident.birthDate" name="birthDate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Place of Birth</ion-label>
+      <ion-input [(ngModel)]="resident.placeOfBirth" name="placeOfBirth"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Civil Status</ion-label>
+      <ion-input [(ngModel)]="resident.civilStatus" name="civilStatus"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Gender</ion-label>
+      <ion-select [(ngModel)]="resident.gender" name="gender">
+        <ion-select-option value="Male">Male</ion-select-option>
+        <ion-select-option value="Female">Female</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Purok</ion-label>
+      <ion-input [(ngModel)]="resident.purok" name="purok"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" color="success">Save Changes</ion-button>
+  </form>
+</div>
+
+
+          <!-- Contact Info -->
+          <div class="info-section contact-section">
+            <p class="section-title">Contact Information</p>
+            <hr>
+            <div *ngIf="!isEditing" class="info-grid">
+              <div class="info-label"><ion-icon name="call-outline"></ion-icon> Contact No.:</div>
+              <div class="info-value">{{ resident.contactNumber }}</div>
+            </div>
+            <div *ngIf="isEditing" class="edit-form">
+              <ion-item>
+                <ion-label position="stacked">Contact Number</ion-label>
+                <ion-input [(ngModel)]="resident.contactNumber" name="contactNumber"></ion-input>
+              </ion-item>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+          <h3 class="activity-label">Activity Log</h3>
+
+          <!-- Tabs -->
+          <div class="activity-tabs">
+            <div class="activity-tab" 
+                 [class.active]="selectedActivity === 'request'" 
+                 (click)="selectActivity('request')">
+              Request
+            </div>
+            <div class="activity-tab" 
+                 [class.active]="selectedActivity === 'history'" 
+                 (click)="selectActivity('history')">
+              History Request
+            </div>
+
+            <div class="tab-indicator" 
+                 [ngStyle]="{'transform': selectedActivity === 'request' ? 'translateX(0%)' : 'translateX(100%)'}">
+            </div>
+          </div>
+
+          <!-- Activity Content -->
+          <div class="activity-content">
+            <div *ngIf="loading" class="loading-container">
+              <ion-spinner name="crescent"></ion-spinner>
+              <p>Loading document requests...</p>
+            </div>
+
+            <!-- Requests Tab -->
+            <div *ngIf="!loading && selectedActivity === 'request'">
+              <div *ngIf="requests.length > 0; else noRequest">
+                <div class="activity-item" *ngFor="let req of requests">
+                  <div class="activity-header" (click)="toggleItemExpansion(req)">
+                    <p><strong>Document Type:</strong> {{ req.documentType }}</p>
+                    <ion-icon [name]="req.isExpanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+                  </div>
+                  <div class="activity-details" *ngIf="req.isExpanded">
+                    <p><strong>Purpose:</strong> {{ req.purpose || 'N/A' }}</p>
+                    <p><strong>Status:</strong>
+                      <span [ngClass]="{
+                        'status-pending': req.status?.toLowerCase() === 'pending',
+                        'status-approved': req.status?.toLowerCase() === 'approved',
+                        'status-completed': req.status?.toLowerCase() === 'completed',
+                        'status-cancelled': req.status?.toLowerCase() === 'cancelled',
+                        'status-for-print': req.status?.toLowerCase() === 'for print'
+                      }">{{ req.status | titlecase }}</span>
+                    </p>
+                    <p><strong>Date Requested:</strong> {{ req.created_at | date:'MMM d, y h:mm a' }}</p>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noRequest>
+                <div class="no-data">No document requests found.</div>
+              </ng-template>
+            </div>
+
+            <!-- History Tab -->
+            <div *ngIf="!loading && selectedActivity === 'history'">
+              <div *ngIf="historyRequests.length > 0; else noHistory">
+                <div class="activity-item" *ngFor="let req of historyRequests">
+                  <div class="activity-header" (click)="toggleItemExpansion(req)">
+                    <p><strong>Document Type:</strong> {{ req.documentType }}</p>
+                    <ion-icon [name]="req.isExpanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+                  </div>
+                  <div class="activity-details" *ngIf="req.isExpanded">
+                    <p><strong>Purpose:</strong> {{ req.purpose || 'N/A' }}</p>
+                    <p><strong>Status:</strong>
+                      <span [ngClass]="{
+                        'status-pending': req.status?.toLowerCase() === 'pending',
+                        'status-approved': req.status?.toLowerCase() === 'approved',
+                        'status-completed': req.status?.toLowerCase() === 'completed',
+                        'status-cancelled': req.status?.toLowerCase() === 'cancelled',
+                        'status-for-print': req.status?.toLowerCase() === 'for print'
+                      }">{{ req.status | titlecase }}</span>
+                    </p>
+                    <p><strong>Date Requested:</strong> {{ req.created_at | date:'MMM d, y h:mm a' }}</p>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noHistory>
+                <div class="no-data">No history requests.</div>
+              </ng-template>
+            </div>
+
+            
+            
+
+          </div>
+        </div>
+
+      </div>
+
+      <ng-template #noData>
+        <div class="no-data">No resident data available.</div>
+      </ng-template>
+
+    </ion-content>
+    <!-- Photo Preview Overlay -->
+<div class="photo-preview-overlay" *ngIf="showPhotoPreview" (click)="closePhotoPreview()">
+  <img [src]="'data:image/png;base64,' + photoPreview" alt="Resident Photo" class="photo-preview-img" />
+</div>
+
+  </main>
+</div>

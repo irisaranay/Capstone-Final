@@ -1,0 +1,245 @@
+<!-- =================== ACCOUNT SETTINGS MODAL =================== -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Account Settings</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- PROFILE ROW -->
+  <div class="profile-row">
+    <!-- LEFT SIDE: Photo + Name -->
+    <div class="left-side">
+      <div class="camera-wrapper">
+        <div class="profile-frame">
+          <img [src]="photoUrl || 'assets/user icon.png'" class="profile-photo" />
+        </div>
+        <ion-icon
+          name="camera-outline"
+          class="edit-icon"
+          (click)="openPhotoModal()">
+        </ion-icon>
+      </div>
+
+      <div class="name-section">
+        <h2 class="secretary-name">{{ firstName }} {{ lastName }}</h2>
+        <span class="secretary-label">Secretary</span>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE BUTTONS -->
+    <div class="right-buttons">
+      <ion-button size="small" color="tertiary" (click)="openEditModal()">
+        <ion-icon name="create-outline" slot="start"></ion-icon>
+        Edit Info
+      </ion-button>
+
+      <ion-button size="small" color="secondary" (click)="passwordModal.present()">
+        <ion-icon name="settings-outline" slot="start"></ion-icon>
+        Password
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- PROFILE INFO GRID -->
+  <div class="profile-info-grid">
+    <div class="info-block">
+      <div class="info-row">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <label class="info-label">Username:</label>
+      </div>
+      <span class="info-value">{{ username }}</span>
+    </div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <ion-icon name="call-outline"></ion-icon>
+        <label class="info-label">Contact:</label>
+      </div>
+      <span class="info-value">{{ mobileNumber }}</span>
+    </div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <ion-icon name="location-outline"></ion-icon>
+        <label class="info-label">Purok:</label>
+      </div>
+      <span class="info-value">{{ purok }}</span>
+    </div>
+
+    <div class="info-block">
+      <div class="info-row">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <label class="info-label">Birthday:</label>
+      </div>
+      <span class="info-value">{{ birthday }}</span>
+    </div>
+  </div>
+
+  <!-- =================== PHOTO MODAL =================== -->
+  <ion-modal #photoModal cssClass="custom-modal photo-modal">
+    <ng-template>
+      <ion-content class="ion-padding modal-scroll">
+        <div class="modal-container photo-modal-content">
+          <!-- Modal Header -->
+          <ion-header class="inner-header">
+            <ion-toolbar color="primary">
+              <ion-title>Choose Profile Photo</ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="closePhotoModal()">Close</ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+
+          <!-- PREVIEW AREA -->
+          <div *ngIf="showPreview" class="preview-wrapper">
+            <div class="camera-preview-container">
+              <video *ngIf="isCameraOpen" #video autoplay playsinline></video>
+              <img *ngIf="capturedImage && !isCameraOpen"
+                   [src]="capturedImage"
+                   class="preview-img"
+                   draggable="true">
+            </div>
+
+            <ion-button *ngIf="isCameraOpen"
+                        expand="block"
+                        color="warning"
+                        (click)="takePhoto()">
+              Capture Photo
+            </ion-button>
+          </div>
+
+          <!-- FILE UPLOAD -->
+          <input #uploadInput type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
+
+          <!-- BUTTONS: TAKE / UPLOAD -->
+          <div *ngIf="!showPreview" class="photo-modal-buttons">
+            <ion-button color="primary" (click)="startCameraMode()">Take Photo</ion-button>
+            <div class="photo-modal-divider">-- or --</div>
+            <ion-button color="tertiary" (click)="triggerUploadClick()">Upload Photo</ion-button>
+          </div>
+
+          <!-- BUTTONS: SAVE / CANCEL -->
+          <div *ngIf="showPreview" class="photo-modal-buttons">
+            <ion-button expand="block" color="success" [disabled]="!capturedImage" (click)="savePhoto()">Save</ion-button>
+            <ion-button expand="block" color="medium" (click)="cancelPreview()">Cancel</ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+ <!-- =================== EDIT INFO MODAL =================== -->
+<!-- =================== EDIT INFO MODAL =================== -->
+<ion-modal #editModal cssClass="custom-modal edit-modal">
+  <ng-template>
+    <ion-content class="ion-padding modal-scroll">
+      <div class="modal-container">
+
+        <!-- Header -->
+        <ion-header>
+          <ion-toolbar color="primary">
+            <ion-title>Edit Profile</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="editModal.dismiss()">Cancel</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+
+        <!-- Two-column grid -->
+        <div class="grid-form">
+
+          <!-- Row 1: Full Name & Username -->
+          <div class="grid-row">
+            <ion-item class="fill-bar">
+              <ion-label position="stacked">Full Name</ion-label>
+              <ion-input [(ngModel)]="fullName"></ion-input>
+            </ion-item>
+
+            <ion-item class="fill-bar">
+              <ion-label position="stacked">Username</ion-label>
+              <ion-input [(ngModel)]="username"></ion-input>
+            </ion-item>
+          </div>
+
+          <!-- Row 2: Birthday & Purok -->
+          <div class="grid-row">
+            <!-- Birthday input (simple HTML date) -->
+            <ion-item class="fill-bar">
+              <ion-label position="stacked">Birthday</ion-label>
+              <input type="date" [(ngModel)]="birthday" class="fill-bar-input">
+            </ion-item>
+
+            <!-- Purok dropdown -->
+            <ion-item class="fill-bar">
+              <ion-label position="stacked">Purok</ion-label>
+              <ion-select [(ngModel)]="purok" placeholder="Select Purok">
+                <ion-select-option value="Purok 1">Purok 1</ion-select-option>
+                <ion-select-option value="Purok 2">Purok 2</ion-select-option>
+                <ion-select-option value="Purok 3">Purok 3</ion-select-option>
+                <ion-select-option value="Purok 4">Purok 4</ion-select-option>
+                <ion-select-option value="Purok 5">Purok 5</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="modal-buttons">
+          <ion-button expand="block" color="success"
+                      (click)="saveProfile(); editModal.dismiss()">Save</ion-button>
+          <ion-button expand="block" color="medium"
+                      (click)="editModal.dismiss()">Cancel</ion-button>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+
+  <!-- =================== PASSWORD MODAL =================== -->
+  <ion-modal #passwordModal cssClass="custom-modal password-modal">
+    <ng-template>
+      <ion-content class="ion-padding modal-scroll">
+        <div class="modal-container">
+          <ion-header class="inner-header">
+            <ion-toolbar color="primary">
+              <ion-title>Change Password</ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="passwordModal.dismiss()">Close</ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+
+          <ion-item>
+            <ion-label position="stacked">Old Password</ion-label>
+            <ion-input [(ngModel)]="oldPassword" [type]="showOldPassword ? 'text' : 'password'"></ion-input>
+            <ion-icon slot="end" [name]="showOldPassword ? 'eye-off-outline' : 'eye-outline'" (click)="showOldPassword = !showOldPassword"></ion-icon>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">New Password</ion-label>
+            <ion-input [(ngModel)]="newPassword" [type]="showNewPassword ? 'text' : 'password'"></ion-input>
+            <ion-icon slot="end" [name]="showNewPassword ? 'eye-off-outline' : 'eye-outline'" (click)="showNewPassword = !showNewPassword"></ion-icon>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Confirm Password</ion-label>
+            <ion-input [(ngModel)]="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'"></ion-input>
+            <ion-icon slot="end" [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'" (click)="showConfirmPassword = !showConfirmPassword"></ion-icon>
+          </ion-item>
+
+          <ion-button expand="block" color="success" (click)="savePassword(); passwordModal.dismiss()">Save</ion-button>
+          <ion-button expand="block" color="medium" (click)="passwordModal.dismiss()">Cancel</ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

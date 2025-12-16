@@ -1,0 +1,823 @@
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ===================== TOP NAV ===================== */
+ion-header.topnav {
+  background: #2563eb;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+/* Left section (icon + title) */
+.topnav-left {
+  display: flex; /* horizontal alignment */
+  align-items: center;
+  gap: 12px; /* space between icon and title */
+}
+
+/* Menu icon */
+.menu-toggle {
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Title */
+.topnav-title {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Right section */
+.topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Date text */
+.date-text {
+  color: #fff; /* white text */
+  font-size: 16px;
+  font-weight: 500;
+}
+/*title*/
+.section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+/* Logout button */
+
+.more-btn ion-icon {
+  font-size: 22px; /* adjust size */
+  color: #fdfffe; /* your desired color */
+}
+
+/* ===================== 3-DOT DROPDOWN ===================== */
+.three-dots-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 24px; /* adjust icon size */
+  color: #333; /* icon color */
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 35px; /* adjust depending on button size */
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 150px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: none;
+  z-index: 1000;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 10px 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.dropdown-menu button:hover {
+  background-color: #f0f0f0;
+  border-radius: 4px;
+}
+
+
+/* Notification badge text============================================================ */
+.notification-wrapper ion-badge {
+  color: #fff; /* white text */
+  font-weight: bold;
+}
+
+/* Notification button and icon */
+.notification-wrapper ion-button {
+  position: relative;
+  color: white; /* icon white */
+}
+
+/* Badge styling */
+.notification-wrapper ion-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 0.7rem;
+}
+
+/* === Notifications Dropdown (Clean Style) === */
+.notifications-dropdown.clean-style {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1000;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header section */
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f7f9fb;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.notif-header h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.notif-count {
+  background: #f60303;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Individual notification */
+.notif-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  transition: background 0.3s;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+}
+
+.notif-item:hover {
+  background: #f5f7fa;
+}
+
+/* Avatar */
+.notif-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+/* Text content */
+.notif-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.notif-content strong {
+  color: #000;
+}
+
+.notif-content small {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* No notifications */
+.no-notif {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* ===================== NOTIFICATION DROPDOWN ===================== */
+.notification-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 40px;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  z-index: 1000;
+  display: none;
+}
+
+.notification-dropdown.show {
+  display: block;
+}
+
+/* === Header === */
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f7f9fb;
+  border-bottom: 1px solid #e3e3e3;
+  font-weight: 600;
+}
+
+.notif-count {
+  background: #ff0004;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Scrollable content inside */
+.notification-content {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px 0;
+}
+
+.no-notif {
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  font-size: 14px;
+  color: #888;
+}
+
+/* Notification item */
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  opacity: 1;
+  transform: none;
+  transition: background 0.2s ease;
+}
+
+.notif-item:hover {
+  background: #f5f7fa;
+}
+
+.notif-photo-wrapper {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+  .notif-user-photo {
+  width: 40px;              /* must be equal */
+  height: 40px;             /* must be equal */
+  object-fit: cover;        /* fills the box without stretching */
+  margin-right: 0.8rem;    
+  border-radius: 50%;       /* makes it perfectly circular */
+  border: 2px solid #ccc;  
+  display: inline-block;    
+  vertical-align: middle;   
+}
+
+/* === Text Content === */
+.notif-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.notif-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.3;
+}
+
+.notif-content small {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.notif-content strong {
+  color: #000;
+}
+
+/* Show state (only toggles visibility, not DOM destroy) */
+.notification-dropdown.show {
+  max-height: 350px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+/* Smooth scrollbar */
+.notification-content::-webkit-scrollbar {
+  width: 6px;
+}
+.notification-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+
+.notif-header h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===================== GREETING TEXT ===================== */
+.greeting-text {
+  text-align: center;
+  margin: 20px 0 10px 0; /* top spacing from header */
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #2563eb;
+  font-family: 'italic', 'Segoe UI', sans-serif;
+}
+
+/* ===================== SEARCH BAR ===================== */
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 20px 0;
+
+  .search-container {
+    position: relative;
+    width: 50%;
+
+    input {
+      width: 100%;
+      padding: 10px 40px 10px 15px;
+      border-radius: 20px;
+      border: 2px solid #2563eb;
+      outline: none;
+      font-size: 16px;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #2563eb;
+    }
+  }
+}
+
+
+/* ===================== TOP BAR ===================== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  margin: 0 10px 10px;
+  padding: 0.5rem 0;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.page-header ion-back-button {
+  margin-right: 10px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: normal;
+}
+
+/* Search + Filter group */
+.search-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+/* ===================== SEARCH CONTAINER ===================== */
+.search-container {
+  position: relative;
+  flex-grow: 1;
+  min-width: 250px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border-radius: 20px;
+  border: 2px solid #2563eb;
+  outline: none;
+  font-size: 15px;
+  background-color: #fff;
+  color: #000;
+  transition: 0.2s;
+}
+
+.search-container input:focus {
+  box-shadow: 0 0 5px #2563eb;
+}
+
+.search-container .search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #2563eb;
+  pointer-events: none;
+}
+
+/* ===================== FILTER DROPDOWN ===================== */
+.filter-container select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  min-width: 120px;
+}
+
+/* ===================== BUTTONS ===================== */
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.button-group ion-button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ===================== TABLE STYLING ===================== */
+.table-container {
+  margin: 0 20px 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.residents-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.residents-table th,
+.residents-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.residents-table th {
+  background: #03144e;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.residents-table tr:hover {
+  background: #f3f6ff;
+}
+
+.user-photo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clickable-row:hover {
+  background: #eef3ff;
+}
+
+/* ===================== PAGINATION ===================== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 20px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pagination-left,
+.pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination-right select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.pagination-right ion-icon {
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pagination-right ion-icon.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ===================== LOADING TEMPLATE ===================== */
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  color: #555;
+  font-weight: 500;
+}
+
+.loading-center ion-spinner {
+  margin-bottom: 8px;
+  width: 32px;
+  height: 32px;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter-group,
+  .button-group {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .button-group {
+    margin-top: 0.5rem;
+  }
+
+  .search-container {
+    min-width: 100%;
+  }
+
+  .residents-table th,
+  .residents-table td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .user-photo {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/*================modal=============*/
+
+/* Add Resident Modal */
+.wide-modal {
+  --width: 65vw;       /* modal width */
+  --max-width: 1200px; /* optional max width */
+  --height: 65vh;      /* modal height */
+  --border-radius: 12px;
+  --ion-background-color: #fff;
+  overflow: hidden;    /* prevent scrolling */
+}
+
+/* Details Modal */
+.details-modal {
+  --width: 60vw;
+  --max-width: 800px;
+  --height: 40vh;
+  --border-radius: 12px;
+}
+
+/* Form container */
+.form-container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* space between rows */
+}
+
+/* Title */
+.form-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Row with 3 columns */
+.form-row {
+  display: flex;
+  gap: 20px; /* space between columns */
+}
+
+/* Column */
+.form-column {
+  flex: 1; /* equal width columns */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Individual Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px; /* space between fillbars */
+}
+
+/* Labels */
+.form-label {
+  font-size: 12px;  /* smaller label text */
+  color: #555;
+  margin-bottom: 4px; /* space between label and input */
+  font-weight: normal;
+}
+
+/* Input Fill Bar */
+.fillbar {
+  --background: #f4f4f4;
+  --border-radius: 8px;
+  width: 100%; /* full width inside column */
+  padding: 4px 8px;
+  border-color: #000;
+}
+
+/* Save Button */
+.save-btn {
+  margin-top: 10px;
+  --border-radius: 8px;
+  font-size: 14px;
+  height: 40px;       /* smaller height */
+  width: 120px;       /* smaller width */
+  --padding-start: 0.8rem;
+  --padding-end: 0.8rem;
+  align-self: flex-end;  /* move to right */
+}
+
+/* Input Fill Bar (applies to ion-input and ion-datetime) */
+.fillbar {
+  --background: #f4f4f4;
+  --border-radius: 8px;
+  width: 100%;
+  padding: 0 8px;
+  border-color: #000;
+  height: 35px;   /* uniform height */
+  display: flex;
+  align-items: center;
+}
+
+/* Restyle ion-datetime to match other inputs */
+.fillbar ion-datetime {
+  height: 100%;
+  --padding-start: 0;
+  --padding-end: 0;
+  font-size: 13px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+
+/* ==================FULL WIDTH LARGE MODAL row modal===============*/
+.large-details-modal {
+  --width: 90%;
+  --max-width: 800px;
+  --height: 55%;
+  --border-radius: 20px;
+}
+
+/* GRID LAYOUT FOR CONTENT */
+.details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+.left-box, .right-box {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+/*========================sidebar================*/
+
+.more-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #fff;
+  border-radius: 6px;
+  min-width: 160px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+
+  display: none;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.dropdown-menu.show {
+  display: flex;
+}
+
+.dropdown-menu button {
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.dropdown-menu button:hover {
+  background: #f2f2f2;
+}
+
+/*=========modal password==============*/
+/* styles.scss or bhw.page.scss */
+.change-password-modal {
+  --width: 400px;        /* modal width */
+  --height: 500px;       /* modal height */
+  --border-radius: 12px; /* rounded corners */
+  --background: #fff;    /* modal background */
+  --box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Optional: style content inside modal */
+.change-password-modal ion-content {
+  padding: 20px;
+}
+

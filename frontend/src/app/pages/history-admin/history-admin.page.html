@@ -1,0 +1,141 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- ===================== CARDS ===================== -->
+  <div class="cards-container">
+    <div class="card registrations" (click)="goToRegHistory()">
+      <div class="card-left">
+        <span class="card-value">{{ users.length }} total</span>
+        <span class="card-title">Registrations (All)</span>
+      </div>
+      <ion-icon name="people-outline" class="card-icon"></ion-icon>
+    </div>
+
+    <div class="card card-last-month" (click)="goToLastMonth()">
+      <div class="card-left">
+        <span class="card-value">{{ lastMonthCount }}</span>
+        <span class="card-title">Previous Request</span>
+      </div>
+      <ion-icon name="calendar-outline" class="card-icon"></ion-icon>
+    </div>
+
+    <div class="card card-cycle-bin" (click)="goToCycleBin()">
+      <div class="card-left">
+        <span class="card-value">{{ cycleBinCount }}</span>
+        <span class="card-title">Cycle Bin</span>
+      </div>
+      <ion-icon name="trash-outline" class="card-icon"></ion-icon>
+    </div>
+  </div>
+
+  <!-- ===================== DASHBOARD CONTAINER ===================== -->
+  <div class="dashboard-container">
+
+  <!-- ================= LEFT COLUMN ================= -->
+<div class="left-column">
+
+ <!-- ================= FIRST CONTAINER (Residents Stats) ================= -->
+<div class="stats-card">
+
+  <div class="card-header">
+    <span>Residents Statistics by Age & Gender</span>
+    <div class="filter-item">
+      <label>Select Month:</label>
+<input type="month" [(ngModel)]="selectedMonthYear" (change)="onStatsMonthChange()" />
+    </div>
+  </div>
+
+  <table class="residents-table">
+    <thead>
+      <tr>
+        <th>Age</th>
+        <th>18-25</th>
+        <th>26-35</th>
+        <th>36-45</th>
+        <th>46-60</th>
+        <th>60+</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ion-icon name="female-outline" class="female-icon"></ion-icon> Female</td>
+        <td>{{ stats.female['18-25'] }}</td>
+        <td>{{ stats.female['26-35'] }}</td>
+        <td>{{ stats.female['36-45'] }}</td>
+        <td>{{ stats.female['46-60'] }}</td>
+        <td>{{ stats.female['60+'] }}</td>
+      </tr>
+      <tr>
+        <td><ion-icon name="male-outline" class="male-icon"></ion-icon> Male</td>
+        <td>{{ stats.male['18-25'] }}</td>
+        <td>{{ stats.male['26-35'] }}</td>
+        <td>{{ stats.male['36-45'] }}</td>
+        <td>{{ stats.male['46-60'] }}</td>
+        <td>{{ stats.male['60+'] }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+ <div class="total-residents">
+  Total Residents Registered This Month of {{ selectedMonthName }}:
+  <span>{{ totalResidentsThisMonth }}</span>
+</div>
+
+
+</div> <!-- end stats-card -->
+
+
+
+  <!-- ================= SECOND CONTAINER (Bar Chart) ================= -->
+  <div class="chart-card">
+
+    <div class="chart-header">
+      <h4>Request Certifications ({{ selectedMonth }})</h4>
+
+      <select [(ngModel)]="selectedMonth" (change)="updateChart()" class="month-dropdown">
+        <option *ngFor="let month of months" [value]="month">{{ month }}</option>
+      </select>
+    </div>
+
+    <canvas #certificationChart class="bar-chart"></canvas>
+
+  </div> <!-- end chart-card -->
+
+</div>
+
+
+    <!-- ================= RIGHT SIDE ================= -->
+    <!-- Monthly Chart -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Monthly Document Requests</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <canvas id="monthlyChart" width="100%" height="250"></canvas>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Daily Chart (hidden by default) -->
+    <ion-card id="dailyBreakdown" style="display:none; position: relative;">
+      <ion-card-header>
+        <ion-card-title>
+          Daily Breakdown - <span id="selectedMonth"></span>
+        </ion-card-title>
+
+        <!-- Close Button -->
+        <ion-button 
+          size="small" 
+          fill="clear" 
+          style="position: absolute; top: 8px; right: 8px;" 
+          (click)="hideDailyChart()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+
+      </ion-card-header>
+      <ion-card-content>
+        <canvas id="dailyChart" width="100%" height="250"></canvas>
+      </ion-card-content>
+    </ion-card>
+
+  </div> <!-- End dashboard-container -->
+
+</ion-content>

@@ -1,0 +1,114 @@
+ <ion-content [fullscreen]="true" class="ion-padding">
+  
+<div class="page-header">
+  <ion-back-button defaultHref="/history-admin"></ion-back-button>
+  <span class="header-title">Registration History</span>
+</div>
+
+<div class="top-bar">
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Search residents..."
+      [(ngModel)]="filterSearch"
+      (input)="currentPage = 0"
+    />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- Filters (right side) -->
+  <div class="filter-group">
+    <select [(ngModel)]="sortOption">
+      <option value="random">Name Sort: Random</option>
+      <option value="az">Sort: A - Z</option>
+    </select>
+
+    <select [(ngModel)]="genderFilter">
+      <option value="all">Gender: All</option>
+      <option value="female">Female</option>
+      <option value="male">Male</option>
+    </select>
+
+    <select [(ngModel)]="purokFilter">
+      <option value="all">Purok: All</option>
+      <option value="centro">Centro</option>
+      <option value="lubi">Lubi</option>
+      <option value="tagaytay">Tagaytay</option>
+      <option value="tabok">Tabok</option>
+      <option value="sapa">Sapa</option>
+      <option value="mangga">Mangga</option>
+      <option value="tinago">Tinago</option>
+      <option value="tambis">Tambis</option>
+    </select>
+  </div>
+</div>
+
+
+   
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <div class="main-layout">
+
+    <!-- LEFT: TABLE -->
+    <div class="table-section">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Name</th>
+            <th>Purok</th>
+            <th>Date</th>
+            <th>Gender</th>
+            <th>Status</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reg of filteredData; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ reg.name }}</td>
+            <td>{{ reg.purok }}</td>
+            <td>{{ reg.date }}</td>
+            <td>{{ reg.gender }}</td>
+            <td>
+              <span *ngIf="reg.status === 'pending'" class="status-pending">Pending</span>
+              <span *ngIf="reg.status === 'approved'" class="status-success">Approved</span>
+              <span *ngIf="reg.status === 'rejected'" class="status-reject">Rejected</span>
+            </td>
+
+            <td>
+              <button *ngIf="reg.status === 'rejected'" class="reason-btn" (click)="viewReason(reg)">
+                View Reason
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT: SUMMARY CARDS -->
+          <div class="purok-stats-container">
+  <h2>Purok Registration Statistics</h2>
+  <table class="purok-table">
+    <thead>
+      <tr>
+        <th>Purok</th>
+        <th>Registered (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let stat of purokStats">
+        <td>{{ stat.name }}</td>
+        <td>
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="stat.percent"></div>
+            </div>
+            <span class="percent-text">{{ stat.percent }}%</span>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

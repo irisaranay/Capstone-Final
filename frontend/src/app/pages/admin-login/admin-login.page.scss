@@ -1,0 +1,345 @@
+/* ============================
+  Login Page CSS
+============================ */
+
+.login-content {
+  --background: #f0f4f8;
+  position: relative;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('/assets/brngy.jpg') no-repeat center center / cover;
+  filter: blur(4px);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.login-wrapper.centered {
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  height: 100%;
+}
+
+.login-container.split-layout {
+  display: flex;
+  width: 85%;
+  max-width: 900px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+/* ----------------------------
+  Welcome Side
+---------------------------- */
+.welcome-side {
+  flex: 1;
+  padding: 2rem;
+  background: 
+    linear-gradient(rgba(38, 117, 236, 0.35), rgba(10, 70, 236, 0.55)),
+    url('/assets/newoff.jpg') no-repeat center center / cover;
+    
+  color: rgb(35, 59, 239);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.welcome-side * {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-style: italic;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-description {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #f0f0f0;
+  padding: 0 1.2rem;
+  line-height: 1.5;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------------------
+  Form Side
+---------------------------- */
+.form-side {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  z-index: 2;
+}
+
+/* ----------------------------
+  Logo Circle (Blue Outline)
+---------------------------- */
+.logo-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1rem;
+  border: 3px solid #3b82f6; /* Blue outline */
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4); /* soft glow */
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo-title {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #1e3a8a;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtext {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #444;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #ddd;
+  margin-bottom: 1.5rem;
+}
+.phone-container {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 12px;
+
+  .phone-box {
+    --background: #fff;
+    --border-radius: 8px;
+    --border-color: #3e5b94;
+    border: 1px solid #3e5b94;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+  }
+
+  .prefix-box {
+    flex: 0 0 80px;
+    justify-content: center;
+  }
+
+  .input-box {
+    flex: 1;
+  }
+
+  .prefix-label {
+    font-size: 16px;
+  }
+
+  ion-input {
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+ion-item.custom-input {
+  --background: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+  height: 55px;
+  font-size: 1rem;
+  box-shadow: 0 0 0 1px #ccc;
+  transition: box-shadow 0.2s ease-in-out;
+  --padding-end: 10px;
+  --padding-start: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.input-focused {
+  box-shadow: 0 0 0 2px #3b82f6 !important;
+}
+
+.input-focused ion-label {
+  color: #3b82f6 !important;
+  font-weight: 600;
+}
+
+.center-input ion-input,
+.center-text {
+  text-align: center;
+}
+
+.checkbox-forgot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 12px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-checkbox {
+  --checkbox-background-checked: #3e5b94;
+  --border-color-checked: #3e5b94;
+}
+
+.login-button,
+.login-btn {
+  --background: linear-gradient(to right, #3b82f6, #2563eb);
+  --border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  height: 44px;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.bottom-text {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.create-link {
+  color: #1e66c8;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Split layout */
+.split-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2rem;
+  max-width: 900px;
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* ====== GREETING SCREEN ====== */
+.greeting-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  z-index: 999;
+  animation: fadeOut 1s ease forwards;
+  animation-delay: 2.8s;
+}
+
+.greeting-message {
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.greeting-message h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.greeting-message p {
+  font-size: 1.2rem;
+  max-width: 400px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* ====== FORM FADE-IN ====== */
+.fade-in {
+  animation: fadeIn 1s ease;
+}
+
+/* ====== ANIMATIONS ====== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+/* In your page's SCSS or global styles */
+.forgot-password {
+  cursor: pointer;        /* shows hand cursor on hover */
+  color: var(--ion-color-primary); /* optional: make it look like a link */
+  text-decoration: underline;      /* optional */
+  transition: color 0.2s;
+}
+
+.forgot-password:hover {
+  color: var(--ion-color-secondary); /* optional hover effect */
+}

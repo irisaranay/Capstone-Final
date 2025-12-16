@@ -1,0 +1,141 @@
+<ion-header class="topnav">
+  <div class="topnav-left">
+    <ion-icon
+      name="menu-outline"
+      class="menu-toggle"
+      (click)="toggleSidebar()">
+    </ion-icon>
+
+    <div class="topnav-title">{{ title }}</div>
+  </div>
+
+  <div class="topnav-right">
+    <!-- DATE & TIME -->
+    <span class="date-text">
+      {{ today | date:'EEEE, MMMM d, y hh:mm:ss a' }}
+    </span>
+
+    <!-- ================= NOTIFICATION ================= -->
+   <div class="notification-wrapper" [class.active]="showNotifications">
+  
+  <!-- Notification Bell Button -->
+  <ion-button fill="clear" (click)="toggleNotificationDropdown()">
+    <ion-icon name="notifications-outline"></ion-icon>
+  </ion-button>
+
+  <!-- Red Notification Badge -->
+  <span class="notif-badge" *ngIf="notificationCount > 0">
+    {{ notificationCount }}
+  </span>
+
+  <!-- Notification Dropdown -->
+  <div class="notification-dropdown" [class.show]="showNotifications">
+
+    <!-- Triangle Pointer -->
+    <div class="dropdown-pointer"></div>
+
+    <!-- Header -->
+    <div class="notif-header">
+      <h4>Notifications</h4>
+
+      <div class="notif-header-actions">
+        <span class="notif-count">{{ notificationCount }}</span>
+
+        <!-- ✅ MARK ALL AS READ BUTTON -->
+        <button class="mark-all-btn" (click)="markAllAsRead()">
+          <ion-icon name="checkmark-done-outline"></ion-icon>
+          Mark all as read
+        </button>
+      </div>
+    </div>
+
+        <!-- NOTIFICATION CONTENT -->
+        <div class="notification-content">
+
+          <!-- TODAY LABEL -->
+          <div *ngIf="todayNotifs.length > 0" class="notif-label">Today</div>
+          <div *ngFor="let notif of todayNotifs; let i = index"
+               class="notif-item"
+               [class.read]="notif.is_read"
+               (click)="handleNotificationClick(notif)">
+
+            <div class="notif-content">
+              <p>
+                <strong>{{ notif.title }}</strong>
+                {{ notif.message }}
+              </p>
+              <small>{{ notif.timestamp | date:'shortTime' }}</small>
+            </div>
+
+            <!-- THREE DOTS -->
+           <div class="more-dots-wrapper">
+  <div class="more-dots" (click)="$event.stopPropagation(); notif.showOptions = !notif.showOptions">...</div>
+
+  <div class="notif-options" *ngIf="notif.showOptions">
+    <div class="option" (click)="$event.stopPropagation(); markAsRead(notif); notif.showOptions = false;">
+      Mark as Read
+    </div>
+    <div class="option" (click)="$event.stopPropagation(); deleteNotification(i); notif.showOptions = false;">
+      Delete this notification
+    </div>
+  </div>
+</div>
+
+          </div>
+
+          <!-- EARLIER LABEL -->
+          <div *ngIf="earlierNotifs.length > 0" class="notif-label">Earlier</div>
+          <div *ngFor="let notif of earlierNotifs; let i = index"
+               class="notif-item"
+               [class.read]="notif.is_read"
+               (click)="handleNotificationClick(notif)">
+
+            <div class="notif-content">
+              <p>
+                <strong>{{ notif.title }}</strong>
+                {{ notif.message }}
+              </p>
+              <small>{{ notif.timestamp | date:'shortTime' }}</small>
+            </div>
+
+            <!-- THREE DOTS -->
+            <div class="more-dots-wrapper">
+              <div class="more-dots" (click)="notif.showOptions = !notif.showOptions">...</div>
+
+              <div class="notif-options" *ngIf="notif.showOptions">
+                <div class="option" (click)="markAsRead(notif); notif.showOptions = false;">
+                  Mark as Read
+                </div>
+                <div class="option" (click)="deleteNotification(i); notif.showOptions = false;">
+                  Delete this notification
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No notifications -->
+          <div *ngIf="notifications.length === 0" class="no-notif">
+            No new notifications
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    <div class="settings-wrapper" [class.active]="showSettings">
+      <ion-button fill="clear" (click)="toggleSettingsDropdown()">
+        <ion-icon name="settings-outline"></ion-icon>
+      </ion-button>
+
+      <div class="settings-dropdown" [class.show]="showSettings">
+        <div class="settings-item" (click)="goToProfile()">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>View Profile</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</ion-header>

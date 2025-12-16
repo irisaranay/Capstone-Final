@@ -1,0 +1,523 @@
+/* ===================== TEMPLATE SELECT DROPDOWN ===================== */
+/* ===================== TEMPLATE ROW ===================== */
+.template-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* left-right alignment */
+  padding: 10px 20px;
+  background-color: #f9fafb; /* optional light background */
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  gap: 20px;
+}
+
+/* ===================== TEMPLATE SELECTOR ===================== */
+.template-selector {
+  width: 250px; /* adjust width of template selector */
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+ion-select.template-select {
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+  font-size: 16px;
+  color: #2563eb;
+  border-radius: 12px;
+  border: 2px solid #2563eb;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+ion-select.template-select:hover {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+}
+
+ion-select::part(placeholder),
+ion-select::part(text) {
+  color: #2563eb;
+}
+
+/* ===================== TEMPLATE CONTROLS ===================== */
+.template-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between mode dropdown and buttons */
+}
+
+/* Mode dropdown */
+.mode-item {
+  width: 150px;
+}
+
+.mode-select {
+  width: 100%;
+  font-weight: 600;
+  color: #2563eb;
+  text-align: center;
+}
+
+/* Undo/Redo buttons */
+.template-controls ion-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  min-width: 40px;
+  height: 40px;
+}
+
+/* Save button */
+.template-controls ion-button[color="primary"] {
+  padding: 0 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .template-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .template-controls {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .template-selector {
+    width: 100%;
+  }
+  .mode-item {
+    width: 100%;
+  }
+}
+
+
+/* ===================== PRINT AREA ===================== */
+.print-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.document {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 25mm;
+  background: white;
+  color: black;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  font-family: 'Times New Roman', serif;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.center {
+  text-align: center;
+  margin: 5px 0;
+}
+
+.signature {
+  margin-top: 50px;
+  text-align: right;
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== PRINT MODE ===================== */
+@media print {
+  ion-header,
+  ion-toolbar,
+  ion-title,
+  ion-buttons,
+  .sidebar,
+  .template-select-container {
+    display: none !important;
+  }
+  .document {
+    box-shadow: none;
+    margin: 0;
+    padding: 20mm;
+  }
+}
+/* ===================== TEMPLATE PAGE (A4) ===================== */
+.a4-page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: white;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  font-family: "Times New Roman", serif;
+  color: #000;
+  overflow: hidden;
+  box-sizing: border-box;
+  page-break-after: always;
+}
+
+/* 🟦 Inner blue border — exact half-inch all around */
+.inner-border {
+  width: 200mm;
+  height: 287mm;
+  position: absolute;
+  top: 0.2in;
+  left: 0.2in;
+  bottom: 0.2in;
+  right: 0.2in;
+  border: 4px solid rgb(86, 186, 225);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Vertical line on the left inside inner-border, shifted 15px from left */
+.inner-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 180px;                /* shifted 15px from the left */
+  width: 2px;                /* thickness of vertical line */
+  height: 100%;              /* full height of inner-border */
+  background-color: #56baf1; /* bright blue color */
+}
+
+.a4-page * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 10mm;
+}
+
+.header-logo {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin-top: 3mm;
+}
+
+.header-text {
+  flex: 1;
+  text-align: center;
+}
+
+.header-text p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.header-text h1 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 4px;
+  text-transform: uppercase;
+  text-decoration: underline; /* Underline added */
+  color: black; /* Text color */
+}
+
+/* Header left wrapper */
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center horizontally */
+  width: 25%;
+}
+
+/* Left Logo in header */
+.header-left .header-logo {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin-top: 3mm; /* small top gap from page */
+}
+
+/* BARANGAY OFFICIALS heading just below logo */
+.header-left-h2 {
+  font-size: 13px;        /* smaller font */
+  font-weight: bold;
+  text-transform: uppercase;
+  color: red;             /* red color */
+  margin-top: 1px;        /* very small distance below logo */
+  text-align: center;     /* center under logo */
+}
+
+
+
+.body-container {
+  display: flex;
+  gap: 1px;
+  height: 100%;
+}
+/* LEFT SIDE FIX: center the title and names */
+.left-side {
+  width: 25%;
+  padding-right: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0;
+}
+
+.left-side ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.left-side li {
+  margin-bottom: 4px;
+  font-size: 4px;
+  line-height: 1.6;
+}
+
+.left-side li strong {
+  display: block;
+  font-size: 10px;   /* official name */
+  color: black;
+  margin-bottom: 2px;
+}
+
+.left-side li span {
+  display: block;
+  font-size: 12px;   /* position */
+  color: #000;
+  margin-bottom: 6px;
+}
+
+.right-side {
+  width: 70%;
+  padding-left: 10px; 
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.title-center {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.cert-title {
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap; /* ✅ Prevents line break */
+  overflow: hidden;    /* ✅ Hides overflow if too long */
+  text-overflow: ellipsis; /* Optional: adds “...” if too long */
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+
+.image-box {
+  width: 100px;       /* adjust size */
+  height: 90px; 
+  border: 2px dashed #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.cert-body {
+  text-align: justify;
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* ----------------- SIGNATURE SECTION ----------------- */
+.signing-area {
+  margin-top: 40px;                   /* space above signatures */
+  display: flex;                      
+  justify-content: space-between;     /* left and right on edges */
+  width: 100%;
+  align-items: flex-start;            /* align top of both blocks */
+}
+
+/* Base styles for signature blocks */
+.signing-area .signatory-left,
+.signing-area .signatory-right {
+  display: flex;
+  flex-direction: column;             /* stack label, name, position vertically */
+}
+
+/* ----------------- LEFT ----------------- */
+.signing-area .signatory-left .label {
+  font-size: 12px;
+  margin: 0 0 5px 0;                  /* space below label */
+}
+
+.signing-area .signatory-left .name {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 3px 0;
+  text-decoration: underline;
+  text-indent: 50px;
+}
+
+.signing-area .signatory-left .position {
+  font-style: normal;
+  font-size: 12px;
+  margin: 0;
+  text-indent: 80px;
+}
+
+/* ----------------- RIGHT ----------------- */
+.signing-area .signatory-right .label {
+  font-size: 12px;
+  margin: 0;
+  text-indent: -270px;
+  margin: 70px 0 0 0;                 
+}
+
+.signing-area .signatory-right .name {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 3px 0;
+  text-decoration: underline;
+   text-indent: -210px;
+}
+
+.signing-area .signatory-right .position {
+  font-style: normal;
+  font-size: 12px;
+  margin: 0;
+  text-indent: -180px;
+}
+
+.signature-section {
+  margin-top: 40px;
+}
+
+/* ----------------- LEFT ----------------- */
+.signature-block.left .label {
+  font-style: normal;
+  margin: 0; /* LEFT LABEL */
+  font-size: 14px;
+}
+.signature-block.left .name {
+  font-weight: bold; /* LEFT NAME */
+  margin: 0;
+  text-indent: 60px;
+  font-size: 14px;
+}
+.signature-block.left .position {
+  font-style: normal; /* LEFT POSITION */
+  margin: 0;
+  text-indent: 100px;
+  font-size: 14px;
+
+}
+
+/* ----------------- CENTER ----------------- */
+.signature-block.center .label {
+  font-style: normal;
+  margin: 20px 0 0 0;         /* remove default margin */
+  text-indent: -120px; /* shift first line left by 60px */
+  font-size: 14px;
+}
+.signature-block.center .name {
+  font-weight: bold; /* CENTER NAME */
+  margin: 0;
+  text-indent: 130px;
+  font-size: 14px;
+}
+.signature-block.center .position {
+  font-style: normal; /* CENTER POSITION */
+  margin: 0;
+  text-indent: 140px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* ----------------- RIGHT ----------------- */
+.signature-block.right .label {
+  font-style: normal;
+  margin: 0; /* RIGHT LABEL */
+  text-indent: 300px;
+  font-size: 14px;
+}
+.signature-block.right .name {
+  font-weight: bold; /* RIGHT NAME */
+  margin: 0;
+  text-indent: 360px;
+  font-size: 14px;
+}
+.signature-block.right .position {
+  font-style: normal; /* RIGHT POSITION */
+  margin: 0;
+  text-indent: 390px;
+  font-size: 14px;
+}
+.red-title h1 {
+  color: red !important;
+}
+
+.blue-title h1 {
+  color: blue !important;
+}
+
+/* Indent first line of paragraphs with class indigency-cert */
+.indigency-cert {
+  text-indent: 2em; /* Adjust 2em for your preferred tab space */
+}
+
+.blue-text {
+  color: blue;
+}
+
+.red-text {
+  color: red;
+}
+
+.green-text {
+  color: green;
+}
+
+.red-title {
+  color: red;
+}
+
+.blue-title {
+  color: blue;
+}
+
+.dashed-line {
+  width: 100%;
+  margin: 10px auto 0;
+  border-top: 3px solid transparent;
+
+  /* Custom dash control */
+  border-image: repeating-linear-gradient(
+    to right,
+    rgb(9, 136, 215) 0 12px,        /* Dash length = 12px */
+    transparent 12px 20px /* Gap length = 8px */
+  ) 1;
+}
+
+.no-underline {
+  text-decoration: none !important;
+  border-bottom: none !important;
+}

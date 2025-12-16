@@ -1,0 +1,157 @@
+    <ion-content [fullscreen]="true" class="ion-padding">
+
+          <!-- ✅ Greeting Message -->
+<div class="greeting-text">
+  <em>Good  {{ timeOfDay }} <span class="captain-name">Captain</span>!</em>
+</div>
+
+        <!-- ✅ Search Bar -->
+        <div class="top-bar">
+          <div class="search-container">
+            <input type="text" placeholder="Search..." [(ngModel)]="searchText" />
+            <span class="search-icon">🔍</span>
+          </div>
+        </div>
+
+
+
+<!-- LANDSCAPE DASHBOARD CARDS -->
+<div class="dashboard-cards">
+  <div class="card violet">
+    <ion-icon name="people-outline" class="card-icon"></ion-icon>
+    <div class="card-text">
+      <h3>Residents in Barangay</h3>
+      <p>125</p>
+    </div>
+  </div>
+
+  <div class="card yellow">
+    <ion-icon name="person-add-outline" class="card-icon"></ion-icon>
+    <div class="card-text">
+      <h3>Registered Users</h3>
+      <p>87</p>
+    </div>
+  </div>
+
+  <div class="card green">
+    <ion-icon name="document-text-outline" class="card-icon"></ion-icon>
+    <div class="card-text">
+      <h3>Request Certification</h3>
+      <p>54</p>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <ion-icon name="walk-outline" class="card-icon"></ion-icon>
+    <div class="card-text">
+      <h3>Walk-in</h3>
+      <p>23</p>
+    </div>
+  </div>
+</div>
+ <!-- ===================== FIRST ROW ===================== -->
+        <div class="summary-section">
+          <!-- ===== LEFT: Recent Registered Residents ===== -->
+          <div class="summary-left">
+            <h3>Recent Registered Residents</h3>
+            <table class="recent-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Name</th>
+                  <th>Sex</th>
+                  <th>Purok</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of recentResidents">
+                  <td><img [src]="user.photo" alt="photo" class="resident-photo"></td>
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.sex }}</td>
+                  <td>{{ user.purok }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ===== RIGHT: Purok Registration Statistics ===== -->
+          <div class="summary-right">
+            <h3>Purok Registration Statistics</h3>
+            <table class="purok-table">
+              <thead>
+                <tr>
+                  <th>Purok</th>
+                  <th>Registered (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let stat of purokStats">
+                  <td>{{ stat.name }}</td>
+                  <td>
+                    <div class="progress-bar">
+                      <div class="progress-fill" [style.width.%]="stat.percent"></div>
+                    </div>
+                    <span class="percent-text">{{ stat.percent }}%</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===================== SECOND ROW ===================== -->
+        <div class="summary-section">
+          <!-- ===== LEFT: Request Certifications Chart ===== -->
+          <div class="summary-left">
+            <div class="chart-header">
+              <h4>Request Certifications ({{ selectedMonth }})</h4>
+              <select [(ngModel)]="selectedMonth" (change)="updateChart()" class="month-dropdown">
+                <option *ngFor="let month of months" [value]="month">{{ month }}</option>
+              </select>
+            </div>
+            <canvas #certificationChart class="mini-chart-canvas"></canvas>
+          </div>
+
+          <!-- ===== RIGHT: Population Distribution ===== -->
+          <div class="summary-right population-table">
+            <div class="population-header">
+              <h4>Population Distribution by Category</h4>
+              <select [(ngModel)]="selectedPurok" class="purok-dropdown">
+                <option *ngFor="let purok of purokList" [value]="purok">{{ purok }}</option>
+              </select>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Female</th>
+                  <th>Male</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>General Population</td>
+                  <td>{{ populationData[selectedPurok]?.female || 0 }}</td>
+                  <td>{{ populationData[selectedPurok]?.male || 0 }}</td>
+                  <td>{{ (populationData[selectedPurok]?.female || 0) + (populationData[selectedPurok]?.male || 0) }}</td>
+                </tr>
+                <tr>
+                  <td>Senior Citizen</td>
+                  <td>{{ populationData[selectedPurok]?.seniorFemale || 0 }}</td>
+                  <td>{{ populationData[selectedPurok]?.seniorMale || 0 }}</td>
+                  <td>{{ (populationData[selectedPurok]?.seniorFemale || 0) + (populationData[selectedPurok]?.seniorMale || 0) }}</td>
+                </tr>
+                <tr>
+                  <td>PWD</td>
+                  <td>{{ populationData[selectedPurok]?.pwdFemale || 0 }}</td>
+                  <td>{{ populationData[selectedPurok]?.pwdMale || 0 }}</td>
+                  <td>{{ (populationData[selectedPurok]?.pwdFemale || 0) + (populationData[selectedPurok]?.pwdMale || 0) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </ion-content>

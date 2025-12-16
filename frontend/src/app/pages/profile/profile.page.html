@@ -1,0 +1,251 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>Profile Information</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleEdit()">
+        <ion-icon
+          slot="icon-only"
+          [name]="isEditing ? 'save-outline' : 'create-outline'"
+        ></ion-icon>
+        {{ isEditing ? 'Save' : 'Edit' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding profile-content">
+
+  <!-- Pending Status -->
+  <ion-chip *ngIf="sensitivePending" color="warning" class="ion-margin-bottom">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <ion-label>Some changes are pending admin approval</ion-label>
+  </ion-chip>
+
+  <div class="profile-wrapper">
+
+    <!-- Profile Picture -->
+    <div class="photo-section ion-text-center ion-margin-bottom">
+      <ion-thumbnail class="photo-thumbnail">
+        <img [src]="photoBase64 || 'assets/default-avatar.png'" alt="User Photo" />
+      </ion-thumbnail>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="medium"
+        (click)="takePhoto()"
+        *ngIf="isEditing && !sensitivePending"
+      >
+        <ion-icon slot="start" name="camera-outline"></ion-icon>
+        Take Photo
+      </ion-button>
+    </div>
+
+    <!-- Name Fields -->
+    <ion-item>
+      <ion-input
+        label="First Name *"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.firstName"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('firstName', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Middle Name"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.middleName"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('middleName', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Last Name *"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.lastName"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('lastName', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <!-- Gender & Civil Status -->
+    <ion-item>
+      <ion-label>Gender</ion-label>
+      <ion-select
+        [(ngModel)]="user.gender"
+        interface="popover"
+        [disabled]="!isEditing || sensitivePending"
+      >
+        <ion-select-option value="Male">Male</ion-select-option>
+        <ion-select-option value="Female">Female</ion-select-option>
+        <ion-select-option value="Other">Other</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Civil Status</ion-label>
+      <ion-select
+        [(ngModel)]="user.civilStatus"
+        interface="popover"
+        [disabled]="!isEditing || sensitivePending"
+      >
+        <ion-select-option value="Single">Single</ion-select-option>
+        <ion-select-option value="Married">Married</ion-select-option>
+        <ion-select-option value="Widowed">Widowed</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Date of Birth -->
+    <ion-item>
+      <ion-label>Date of Birth</ion-label>
+      <ion-datetime-button datetime="dob"></ion-datetime-button>
+    </ion-item>
+    <ion-datetime
+      id="dob"
+      presentation="date"
+      [(ngModel)]="user.dob"
+      [readonly]="!isEditing || sensitivePending"
+    ></ion-datetime>
+
+    <!-- Contact Number -->
+    <ion-item
+      (click)="isEditing && !sensitivePending && openContactModal()"
+      [button]="isEditing && !sensitivePending"
+    >
+      <ion-input
+        label="Contact Number"
+        label-placement="floating"
+        [(ngModel)]="user.contact"
+        readonly
+      ></ion-input>
+    </ion-item>
+
+    <!-- Address Fields -->
+    <ion-item>
+      <ion-input
+        label="Purok"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.purok"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('purok', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Barangay"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.barangay"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('barangay', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="City / Municipality"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.city"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('city', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Province"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.province"
+        [readonly]="!isEditing || sensitivePending"
+        (ionInput)="toUppercase('province', $event)"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Postal Code"
+        label-placement="floating"
+        fill="outline"
+        [(ngModel)]="user.postalCode"
+        [readonly]="!isEditing || sensitivePending"
+      ></ion-input>
+    </ion-item>
+
+    <!-- Password Section -->
+    <ion-item>
+      <ion-input
+        label="Password"
+        label-placement="floating"
+        [value]="'••••••••'"
+        readonly
+      ></ion-input>
+    </ion-item>
+
+    <ion-item *ngIf="isEditing && !sensitivePending">
+      <ion-input
+        label="New Password"
+        label-placement="floating"
+        [(ngModel)]="newPassword"
+        [type]="showNewPassword ? 'text' : 'password'"
+      ></ion-input>
+      <ion-buttons slot="end">
+        <ion-button fill="clear" (click)="toggleNewPasswordVisibility()">
+          <ion-icon
+            [name]="showNewPassword ? 'eye-off-outline' : 'eye-outline'"
+          ></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+
+    <ion-item *ngIf="isEditing && !sensitivePending">
+      <ion-input
+        label="Confirm Password"
+        label-placement="floating"
+        [(ngModel)]="confirmPassword"
+        [type]="showConfirmPassword ? 'text' : 'password'"
+      ></ion-input>
+      <ion-buttons slot="end">
+        <ion-button fill="clear" (click)="toggleConfirmPasswordVisibility()">
+          <ion-icon
+            [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+          ></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="isEditing && newPassword !== confirmPassword && confirmPassword">
+      <p class="ion-padding-start">⚠️ Passwords do not match.</p>
+    </ion-text>
+  </div>
+</ion-content>
+
+<!-- Contact Modal -->
+<div class="contact-modal" *ngIf="isContactModalOpen && !sensitivePending">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Edit Contact Number</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-input [(ngModel)]="user.contact" type="tel" label="New Contact Number"></ion-input>
+      <ion-button expand="block" color="success" class="ion-margin-top" (click)="closeModal()">Save</ion-button>
+    </ion-card-content>
+  </ion-card>
+</div>

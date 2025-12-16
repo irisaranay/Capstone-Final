@@ -1,0 +1,184 @@
+    <ion-content [fullscreen]="true" class="ion-padding">
+   <!-- ================= TEMPLATE ROW ================= -->
+      <div class="template-row">
+        <!-- Left: Template Selector -->
+        <ion-item class="template-selector">
+          <ion-select [(ngModel)]="selectedTemplate" (ionChange)="onTemplateChange($event)">
+            <ion-select-option *ngFor="let t of templates" [value]="t.id">{{ t.name }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Print Button -->
+      <div class="print-btn">
+        <ion-button color="primary" (click)="printTemplate()">Print</ion-button>
+      </div>
+
+        <!-- Right: Mode + Controls -->
+        <div class="template-controls">
+          <!-- Mode Dropdown -->
+  <ion-item class="mode-item">
+    <ion-label class="mode-label">Mode</ion-label>
+    <ion-select
+      class="mode-select"
+      [(ngModel)]="selectedMode"
+      (ionChange)="toggleEditMode()"
+      interface="popover"
+      placeholder="Select Mode">
+      
+      <ion-select-option value="view">View</ion-select-option>
+      <ion-select-option value="edit">Edit</ion-select-option>
+      
+    </ion-select>
+  </ion-item>
+
+          <!-- Undo/Redo & Save buttons visible only in edit mode -->
+          <ng-container *ngIf="selectedMode === 'edit'">
+            <ion-button (click)="undoAction()" [disabled]="!canUndo()">Undo</ion-button>
+            <ion-button (click)="redoAction()" [disabled]="!canRedo()">Redo</ion-button>
+            <ion-button color="primary" (click)="saveTemplate()">Save</ion-button>
+          </ng-container>
+        </div>
+      </div>
+
+      
+
+      <!-- Template Display -->
+      <div id="printArea" class="print-container" *ngIf="selectedTemplate">
+        <div class="a4-page">
+          <div class="inner-border">
+
+            <!-- ===== HEADER ===== -->
+            <header class="header" *ngIf="selectedTemplate === 'clearance'">
+              <div class="header-left">
+                <img src="assets/barangay.png" alt="Left Logo" class="header-logo">
+                <h2 class="header-left-h2">BARANGAY OFFICIALS</h2>
+              </div>
+
+              <div class="header-text">
+                <p [attr.contenteditable]="isEditMode">REPUBLIC OF THE PHILIPPINES</p>
+                <p [attr.contenteditable]="isEditMode">PROVINCE OF CEBU</p>
+                <p [attr.contenteditable]="isEditMode">MUNICIPALITY OF CONSOLACION</p>
+                <p [attr.contenteditable]="isEditMode">BARANGAY TILHA-ONG</p>
+                <h1 class="no-underline" [attr.contenteditable]="isEditMode">OFFICE OF THE PUNONG BARANGAY</h1>
+                <div class="dashed-line"></div>
+              </div>
+            </header>
+
+            <header class="header" *ngIf="selectedTemplate !== 'clearance'">
+              <div class="header-left">
+                <img src="assets/barangay.png" alt="Left Logo" class="header-logo">
+                <h2 class="header-left-h2" >BARANGAY OFFICIALS</h2>
+              </div>
+
+              <div class="header-text">
+                <p class="blue-text" [attr.contenteditable]="isEditMode">REPUBLIC OF THE PHILIPPINES</p>
+                <p class="red-text" [attr.contenteditable]="isEditMode">PROVINCE OF CEBU</p>
+                <p class="green-text" [attr.contenteditable]="isEditMode">MUNICIPALITY OF CONSOLACION</p>
+                <p class="black-text" [attr.contenteditable]="isEditMode">BARANGAY TILHA-ONG</p>
+                <h1 [attr.contenteditable]="isEditMode">OFFICE OF THE PUNONG BARANGAY</h1>
+              </div>
+            </header>
+
+            <!-- ===== BODY ===== -->
+            <div class="body-container">
+              <!-- LEFT COLUMN: Editable Barangay Officials -->
+<!-- LEFT COLUMN: Editable Barangay Officials -->
+<div class="left-side">
+  <ul>
+    <li *ngFor="let official of officials; let i = index">
+      <strong
+        [attr.contenteditable]="isEditMode"
+        (input)="onOfficialChange(i, 'name', $event)">
+        {{ official.name }}
+      </strong>
+      <span
+        [attr.contenteditable]="isEditMode"
+        (input)="onOfficialChange(i, 'position', $event)">
+        {{ official.position }}
+      </span>
+    </li>
+  </ul>
+</div>
+
+              <!-- VERTICAL LINE -->
+              <div class="divider"></div>
+
+              <!-- RIGHT SIDE: Editable Body -->
+              <div class="right-side">
+                <!-- LOCKED TITLE -->
+                <div 
+                  class="cert-title-container"
+                  [ngClass]="{
+                    'red-title': specialRedTemplates.includes(selectedTemplate),
+                    'blue-title': !specialRedTemplates.includes(selectedTemplate)
+                  }">
+                  <h1 class="cert-title">
+                    {{
+                      selectedTemplate === 'clearance' ? 'BARANGAY CLEARANCE' :
+                      selectedTemplate === 'indigency' ? 'CERTIFICATE OF INDIGENCY' :
+                      selectedTemplate === 'residency' ? 'CERTIFICATE OF RESIDENCY' :
+                      selectedTemplate === 'certification' ? 'BARANGAY CERTIFICATION' :
+                      selectedTemplate === 'business' ? 'BUSINESS CLEARANCE' :
+                      selectedTemplate === 'construction' ? 'CONSTRUCTION CLEARANCE' :
+                      selectedTemplate === 'fencing' ? 'FENCING CLEARANCE' :
+                      selectedTemplate === 'water' ? 'WATER INSTALLATION CLEARANCE' :
+                      selectedTemplate === 'electrical' ? 'ELECTRICAL INSTALLATION CLEARANCE' : ''
+                    }}
+                  </h1>
+                </div>
+
+                <!-- EDITABLE BODY BELOW TITLE -->
+                <div 
+                  class="editable-body"
+                  [attr.contenteditable]="isEditMode"
+                  (input)="onBodyInput()">
+
+                <ng-container [ngSwitch]="selectedTemplate">
+                  <!-- clearance -->
+                  <div *ngSwitchCase="'clearance'" class="clearance-template">
+                    
+                  </div>
+
+                  <!-- indigency -->
+                  <div *ngSwitchCase="'indigency'">
+                    
+                  </div>
+<!-- Certificate of Residency -->
+  <div *ngSwitchCase="'residency'" >
+    
+  </div>
+
+  <!-- Barangay Certification -->
+<div *ngSwitchCase="'certification'">
+  
+</div>
+  <!-- Business Clearance -->
+<div *ngSwitchCase="'business'"class="indigency-cert">
+  
+</div>
+<!-- Construction Clearance -->
+<div *ngSwitchCase="'construction'">
+</div>
+
+ <!-- Fencing Clearance -->
+  <div *ngSwitchCase="'fencing'">
+    
+</div>
+  <!-- Water Clearance -->
+   <div *ngSwitchCase="'water'">
+    
+  </div>
+   <!-- Electrical Clearance -->
+    <div *ngSwitchCase="'electrical'">
+      
+  </div>
+                </ng-container>
+                </div>
+              </div> <!-- END right-side -->
+            </div> <!-- END body-container -->
+
+          </div> <!-- END inner-border -->
+        </div> <!-- END a4-page -->
+      </div> <!-- END print-container -->
+
+    </ion-content>

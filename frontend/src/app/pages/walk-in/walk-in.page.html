@@ -1,0 +1,165 @@
+    <ion-content [fullscreen]="true" class="ion-padding">
+      <!-- GLOBAL LOADING SPINNER -->
+  <div *ngIf="loading" class="spinner-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading ...</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div *ngIf="!loading" class="page-wrapper" style="display: flex; gap: 1.5rem;">
+
+        <!-- LEFT: Form -->
+        <div class="left-form" style="flex: 0 0 380px;">
+  <h2>Resident Info</h2>
+
+  <!-- Template Selector -->
+  <ion-item class="template-selector">
+    <ion-select [(ngModel)]="selectedTemplate" (ionChange)="onTemplateChange($event.detail.value)" placeholder="Select Template">
+      <ion-select-option *ngFor="let temp of templates" [value]="temp.id">{{ temp.title }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- Name search -->
+  <ion-item class="search-item">
+    <ion-icon name="search-outline" slot="start"></ion-icon>
+    <ion-label position="stacked">Full Name</ion-label>
+    <ion-input [(ngModel)]="fullName" (ionInput)="onSearchName($event)" placeholder="Type to search name..."></ion-input>
+  </ion-item>
+
+  <!-- Spinner -->
+  <div *ngIf="loadingSuggestions" style="padding: 8px; display: flex; justify-content: center;">
+    <ion-spinner name="dots"></ion-spinner>
+  </div>
+
+  <!-- YEARS OF STAY (Residency) -->
+  <ion-item *ngIf="isResidencyTemplate">
+    <ion-label position="stacked">Years of Stay</ion-label>
+    <ion-input type="number" [(ngModel)]="yearsOfStay" placeholder="Enter number of years"></ion-input>
+  </ion-item>
+
+  <!-- Suggestions -->
+  <div class="suggestions" *ngIf="!loadingSuggestions && suggestions.length > 0" style="border: 1px solid #ddd; max-height: 160px; overflow: auto;">
+    <div class="suggestion-item" *ngFor="let s of suggestions" (click)="selectName(s)" style="padding: 8px; cursor: pointer; border-bottom: 1px solid #f1f1f1;">
+      {{ s }}
+    </div>
+  </div>
+
+  <!-- Remarks (Barangay Clearance) -->
+  <ion-item *ngIf="isBarangayClearance">
+    <ion-label position="stacked">Remarks</ion-label>
+    <ion-input [(ngModel)]="remarks" (ionInput)="onRemarksChange()"></ion-input>
+  </ion-item>
+
+  <!-- Purpose (Clearance + Indigency) -->
+  <ion-item *ngIf="isBarangayClearance || selectedTemplateTitle.toLowerCase().includes('indigency')">
+    <ion-label position="stacked">Purpose</ion-label>
+    <ion-input [(ngModel)]="purpose" (ionInput)="onPurposeChange()"></ion-input>
+  </ion-item>
+
+  <!-- Calamity (Residency) -->
+  <ion-item *ngIf="isResidencyTemplate">
+    <ion-label position="stacked">Calamity</ion-label>
+    <ion-input [(ngModel)]="calamity" (ionInput)="updateLivePreview()"></ion-input>
+  </ion-item>
+ <ion-item *ngIf="isResidencyTemplate">
+  <ion-label position="stacked">Date of Calamity</ion-label>
+
+  <!-- Readonly input for displaying selected date -->
+  <ion-input
+    [value]="formattedCalamityDate"
+    placeholder="Select a date"
+    readonly
+    (click)="toggleDatePicker()"
+  ></ion-input>
+
+  <!-- Calendar icon -->
+  <ion-button fill="clear" slot="end" (click)="toggleDatePicker()">
+    <ion-icon name="calendar-outline"></ion-icon>
+  </ion-button>
+
+  <!-- Fullscreen date picker -->
+  <ion-datetime
+    *ngIf="showDatePicker"
+    [(ngModel)]="calamityDate"
+    presentation="date"
+    (ionChange)="onDateSelected($event)"
+    (ionCancel)="showDatePicker = false"
+    style="width: 100%;"
+  ></ion-datetime>
+</ion-item>
+
+  <!-- ================= BUSINESS CLEARANCE ================= -->
+  <ion-item *ngIf="isBusinessClearance">
+    <ion-label position="stacked">Name of Business</ion-label>
+    <ion-input [(ngModel)]="businessName" (ionInput)="updateLivePreview()"></ion-input>
+  </ion-item>
+
+  <ion-item *ngIf="isBusinessClearance">
+    <ion-label position="stacked">Purok</ion-label>
+    <ion-input [(ngModel)]="purok" (ionInput)="updateLivePreview()"></ion-input>
+  </ion-item>
+
+  <!-- ================= WATER INSTALLATION ================= -->
+  <ion-item *ngIf="isWaterInstallation">
+    <ion-label position="stacked">Name of Installation</ion-label>
+    <ion-input [(ngModel)]="installationName" (ionInput)="updateLivePreview()"></ion-input>
+  </ion-item>
+
+  <!-- Print Button -->
+  <ion-button expand="block" color="primary" (click)="printCertificate()">Print Certificate</ion-button>
+
+  <div *ngIf="isSaved" class="saved-banner">
+    ✅ Form saved successfully! Ready to print.
+  </div>
+
+</div>
+
+        <!-- RIGHT: Live Preview -->
+        <div class="right-side" style="flex: 1; min-height: 600px;">
+          <div id="walkinPrintArea" class="print-container" style="padding: 16px; background: #fff; border: 1px solid #eee;">
+            <div class="a4-page">
+              <div class="inner-border">
+
+                <!-- HEADER -->
+                <header class="header">
+                  <div class="header-left">
+                    <img src="assets/barangay.png" alt="Left Logo" class="header-logo">
+                    <h2 class="header-left-h2">BARANGAY OFFICIALS</h2>
+                  </div>
+
+                 <div class="header-text">
+                  <p [ngClass]="!isBarangayClearance ? 'blue-text' : ''">REPUBLIC OF THE PHILIPPINES</p>
+                  <p [ngClass]="!isBarangayClearance ? 'red-text' : ''">PROVINCE OF CEBU</p>
+                  <p [ngClass]="!isBarangayClearance ? 'green-text' : ''">MUNICIPALITY OF CONSOLACION</p>
+                  <p>BARANGAY TILHA-ONG</p> 
+                  <h1 [style.textDecoration]="underlineOffice ? 'underline' : 'none'">OFFICE OF THE PUNONG BARANGAY</h1>
+                  <div class="dashed-line" [style.display]="showDashed ? 'block' : 'none'"></div>
+                </div>
+                </header>
+
+                <div class="body-container">
+
+                  <!-- LEFT COLUMN COUNCILORS -->
+                  <div class="left-side">
+                    <ul>
+                      <li *ngFor="let official of officials">
+                        <strong>{{ official.name }}</strong>
+                        <span>{{ official.position }}</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- DIVIDER -->
+                  <div class="divider"></div>
+
+                  <!-- DYNAMIC BODY (from template page) -->
+                  <div class="right-side">
+                    <div [innerHTML]="livePreviewHtml"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ion-content>

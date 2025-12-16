@@ -1,0 +1,26 @@
+profile-update.page.scss
+.comparison-grid {
+  display: flex;
+  gap: 20px;
+}
+
+.column {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #f9f9f9;
+}
+
+.column.old {
+  background-color: #ffecec; // light red-ish for old
+}
+
+.column.new {
+  background-color: #e6ffe6; // light green-ish for new
+}
+
+.column h4 {
+  margin-top: 0;
+  text-align: center;
+}

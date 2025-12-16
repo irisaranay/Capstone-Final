@@ -1,0 +1,72 @@
+<aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+  <div class="menu-header">
+    <div class="menu-header-bg"></div>
+    <img src="assets/barangay.png" alt="Logo" class="logo-img" />
+    <span class="logo-text" *ngIf="!isSidebarCollapsed">{{ role | titlecase }}</span>
+    <ion-icon name="menu-outline" class="menu-toggle" (click)="toggleSidebar()"></ion-icon>
+  </div>
+
+  <ul class="menu">
+    <!-- Dashboard -->
+    <li (click)="navigateTo('captain-dashboard')" 
+        [class.active]="activePage === 'captain-dashboard'">
+      <ion-icon name="home-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Dashboard</span>
+    </li>
+
+    <!-- Registration -->
+    <li (click)="navigateTo('captain-registration')" 
+        [class.active]="activePage === 'captain-registration'">
+      <ion-icon name="person-add-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Registration</span>
+    </li>
+
+    <!-- Residents -->
+    <li (click)="navigateTo('captain-residents')" 
+        [class.active]="activePage === 'captain-residents'">
+      <ion-icon name="people-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Residents</span>
+    </li>
+
+    <!-- Document Requests -->
+    <li (click)="navigateTo('captain-request')" 
+        [class.active]="activePage === 'captain-request'">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Document Requests</span>
+    </li>
+
+    <!-- Walk-in Requests -->
+    <li (click)="navigateTo('captain-walkin')" 
+        [class.active]="activePage === 'captain-walkin'">
+      <ion-icon name="walk-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Walk-In Request</span>
+    </li>
+
+    <!-- Template -->
+    <li (click)="navigateTo('captain-template')" 
+        [class.active]="activePage === 'captain-template'">
+      <ion-icon name="document-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Template</span>
+    </li>
+
+    <!-- History -->
+    <li (click)="navigateTo('captain-history')" 
+        [class.active]="activePage === 'captain-history'">
+      <ion-icon name="time-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">History</span>
+    </li>
+
+    <!-- Settings -->
+    <li (click)="navigateTo('settings')" 
+        [class.active]="activePage === 'settings'">
+      <ion-icon name="settings-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Settings</span>
+    </li>
+
+    <!-- Logout -->
+    <li class="logout" (click)="logout()">
+      <ion-icon name="log-out-outline"></ion-icon>
+      <span *ngIf="!isSidebarCollapsed">Logout</span>
+    </li>
+  </ul>
+</aside>

@@ -1,0 +1,156 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-header">
+  <ion-back-button defaultHref="/history-admin"></ion-back-button>
+  <span class="header-title">Document Request History</span>
+</div>
+  <!-- ===================== SEARCH BAR ===================== -->
+  <div class="search-wrapper">
+    <div class="search-container">
+      <input 
+        type="text" 
+        placeholder="Search..." 
+        [(ngModel)]="searchText" 
+        (input)="filterAllRecords()" />
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <!-- ===================== DATE DISPLAY (BIGGER + CUSTOMIZABLE) ===================== -->
+ <div class="date-section">
+  <div class="date-display" (click)="openDatePicker()">
+    <ion-icon name="calendar-outline"></ion-icon>
+    <span *ngIf="!customDate">Choose Date</span>
+    <span *ngIf="customDate">{{ customDate | date:'EEEE, MMMM d, y' }}</span>
+    <ion-icon name="create-outline" class="edit-icon"></ion-icon>
+  </div>
+
+  <!-- Hidden but focusable date input -->
+  <input
+    #dateInput
+    id="hiddenDateInput"
+    type="date"
+    [(ngModel)]="customDate"
+    (change)="onDateSelected($event)"
+    class="hidden-date-input"
+  />
+</div>
+
+
+<!-- ===================== DOCUMENT TYPE FILTER WITH LABEL ===================== -->
+<div class="document-filter-wrapper">
+  <label class="filter-label">Document Type</label>
+  <ion-item lines="none" class="custom-select-item">
+    <ion-select
+      interface="popover"
+      placeholder="Select Document Type"
+      [(ngModel)]="currentType"
+      (ionChange)="selectType(currentType)"
+    >
+      <ion-select-option value="all">All</ion-select-option>
+      <ion-select-option value="indigency">Certificate Indigency</ion-select-option>
+      <ion-select-option value="clearance">Barangay Clearance</ion-select-option>
+      <ion-select-option value="residency">Certificate Residency</ion-select-option>
+      <ion-select-option value="business">Business Clearance</ion-select-option>
+      <ion-select-option value="water">Water Installation Clearance</ion-select-option>
+      <ion-select-option value="electrical">Electrical Installation Clearance</ion-select-option>
+    </ion-select>
+  </ion-item>
+</div>
+
+<!-- ===================== STATUS FILTER ===================== -->
+<div class="document-filter-wrapper">
+  <label class="filter-label">Status</label>
+  <ion-item lines="none" class="custom-select-item">
+    <ion-select
+      interface="popover"
+      placeholder="Select Status"
+      [(ngModel)]="currentStatus"
+      (ionChange)="filterAllRecords()"
+    >
+      <ion-select-option value="all">All</ion-select-option>
+      <ion-select-option value="completed">Completed</ion-select-option>
+      <ion-select-option value="cancelled">Cancelled</ion-select-option>
+      <ion-select-option value="rejected">Rejected</ion-select-option>
+    </ion-select>
+  </ion-item>
+</div>
+
+  <!-- ===================== TABLE ===================== -->
+  <div class="table-container">
+    <table class="status-table">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Document</th>
+          <th>Purok</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let record of paginatedRecords">
+  <td>
+    <img [src]="convertPhoto(record.user?.photo)" alt="User Photo" class="user-photo" />
+  </td>
+  <td>{{ record.user?.first_name }} {{ record.user?.last_name }}</td>
+  <td>{{ record.documentType }}</td>
+  <td>{{ record.user?.purok }}</td>
+  <td>{{ record.created_at | date:'mediumDate' }}</td>
+  <td>
+  <span 
+    class="status"
+    [ngClass]="{
+      'status-pending': record.status.toLowerCase() === 'pending',
+      'status-approved': record.status.toLowerCase() === 'approved',
+      'status-rejected': record.status.toLowerCase() === 'rejected',
+      'status-completed': record.status.toLowerCase() === 'completed',
+      'status-pickup': record.status.toLowerCase() === 'pickup',
+      'status-expired': record.status.toLowerCase() === 'expired',
+      'status-cancelled': record.status.toLowerCase() === 'cancelled',
+      'status-for-print': record.status.toLowerCase() === 'for-print'
+    }"
+  >
+    {{ record.status || 'Pending' }}
+  </span>
+</td>
+
+</tr>
+
+
+        <tr *ngIf="filteredRecords.length === 0">
+          <td colspan="7" style="text-align:center; padding: 16px;">No records found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== PAGINATION ===================== -->
+<div class="pagination">
+  <div class="pagination-left">
+    <span>{{ filteredRecords.length }} items</span>
+  </div>
+
+  <div class="pagination-right">
+    <span>Rows per Page:</span>
+    <select [(ngModel)]="rowsPerPage" (change)="updatePagination()">
+      <option *ngFor="let option of rowsOptions" [value]="option">{{ option }}</option>
+    </select>
+    <span>{{ startItem }}–{{ endItem }} of {{ filteredRecords.length }}</span>
+
+    <ion-icon 
+      name="chevron-back-outline"
+      [class.disabled]="currentPage === 1 || rowsPerPage === 'All'"
+      (click)="prevPage()"
+    ></ion-icon>
+
+    <ion-icon 
+      name="chevron-forward-outline"
+      [class.disabled]="currentPage === totalPages || rowsPerPage === 'All'"
+      (click)="nextPage()"
+    ></ion-icon>
+  </div>
+</div>
+
+</ion-content>

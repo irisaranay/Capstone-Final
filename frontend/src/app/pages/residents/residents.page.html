@@ -1,0 +1,102 @@
+    <!-- ===== MAIN PAGE CONTENT ===== -->
+    <ion-content [fullscreen]="true" class="ion-padding">
+
+     <!-- ===================== SEARCH + FILTER BAR ===================== -->
+<div class="top-bar">
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Search residents..."
+      [(ngModel)]="filterSearch"
+      (input)="currentPage = 1"
+    />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- Filters (right side) -->
+  <div class="filter-group">
+
+    <select [(ngModel)]="genderFilter">
+      <option value="all">Gender: All</option>
+      <option value="female">Female</option>
+      <option value="male">Male</option>
+    </select>
+
+    <select [(ngModel)]="purokFilter">
+      <option value="all">Purok: All</option>
+      <option value="centro">Centro</option>
+      <option value="lubi">Lubi</option>
+      <option value="tagaytay">Tagaytay</option>
+      <option value="tabok">Tabok</option>
+      <option value="sapa">Sapa</option>
+      <option value="mangga">Mangga</option>
+      <option value="tinago">Tinago</option>
+      <option value="tambis">Tambis</option>
+    </select>
+  </div>
+  <!-- Right side: Masterlist Button -->
+    <div class="right-button">
+      <ion-button color="primary" (click)="openMasterlist()">Rural Barangay Inhabitants</ion-button>
+    </div>
+</div>
+
+ <!-- ===================== RESIDENTS TABLE ===================== -->
+<div class="table-container" *ngIf="!loadingResidents; else loadingTemplate">
+  <table class="residents-table">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Photo</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Purok</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let resident of paginatedResidents; let i = index" 
+    (click)="viewResident(resident)" 
+    class="clickable-row">
+  <td>{{ startItem + i }}</td> <!-- show absolute number -->
+  <td>
+    <img *ngIf="resident.photo" [src]="'data:image/png;base64,' + resident.photo" 
+         alt="Profile Photo" class="user-photo" />
+    <span *ngIf="!resident.photo">No Photo</span>
+  </td>
+  <td>{{ resident.name }}</td>
+  <td>{{ resident.gender }}</td>
+  <td>{{ resident.purok }}</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination" *ngIf="filteredResidents.length > 0">
+  <div class="pagination-left">
+    <span>{{ filteredResidents.length }} items</span>
+  </div>
+  <div class="pagination-right">
+    <span>Rows per Page:</span>
+    <select [(ngModel)]="rowsPerPage" (change)="updatePagination()">
+      <option *ngFor="let option of rowsOptions" [value]="option">{{ option }}</option>
+    </select>
+    <span>{{ startItem }}-{{ endItem }} of {{ filteredResidents.length }}</span>
+    <ion-icon name="chevron-back-outline"
+              [class.disabled]="currentPage === 1 || rowsPerPage === 'All'"
+              (click)="prevPage()"></ion-icon>
+    <ion-icon name="chevron-forward-outline"
+              [class.disabled]="currentPage === totalPages || rowsPerPage === 'All'"
+              (click)="nextPage()"></ion-icon>
+  </div>
+</div>
+
+    <!-- Loading Template -->
+  <ng-template #loadingTemplate>
+    <div class="loading-center">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Loading residents...</p>
+    </div>
+  </ng-template>
+    </ion-content>

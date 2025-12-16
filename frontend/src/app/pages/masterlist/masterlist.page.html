@@ -1,0 +1,352 @@
+<ion-content [fullscreen]="true">
+
+  <!-- ===================== BACK ARROW + TITLE ===================== -->
+  <div class="page-header">
+    <ion-back-button defaultHref="/residents"></ion-back-button>
+    <span class="header-title">Rural Barangay Inhabitants</span>
+  </div>
+
+  <!-- ===================== SEARCH + FILTER + BUTTONS ===================== -->
+  <div class="top-bar">
+
+    <!-- Left side: Search + Filter -->
+    <div class="search-filter-group">
+      <!-- Custom Search Bar -->
+      <div class="search-container">
+        <input
+          type="text"
+          placeholder="Search by name"
+          [(ngModel)]="searchTerm"
+          (input)="currentPage = 1; applyFilter()"
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <!-- Purok Filter -->
+      <div class="filter-container">
+        <select [(ngModel)]="selectedPurok" (change)="currentPage = 1; applyFilter()">
+          <option value="all">Purok: All</option>
+        <option value="centro">Centro</option>
+        <option value="lubi">Lubi</option>
+        <option value="tagaytay">Tagaytay</option>
+        <option value="tabok">Tabok</option>
+        <option value="sapa">Sapa</option>
+        <option value="mangga">Mangga</option>
+        <option value="tinago">Tinago</option>
+        <option value="tambis">Tambis</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== TABLE ===================== -->
+  <div class="table-container" *ngIf="pagedResidents.length > 0; else noData">
+    <table class="residents-table">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Birthdate</th>
+          <th>Purok</th>
+          <th>Years Living</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let resident of pagedResidents; let i = index" class="clickable-row" (click)="openDetailsModal(resident)">
+          <td>{{ i + 1 + (currentPage - 1) * (rowsPerPage === 'All' ? filteredResidents.length : rowsPerPage) }}</td>
+          <td>{{ resident.lastName }}, {{ resident.firstName }} {{ resident.middleName }}</td>
+          <td>{{ resident.age }}</td>
+          <td>{{ resident.birthday }}</td>
+          <td>{{ resident.purok }}</td>
+          <td>{{ resident.yearsLiving }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <p style="text-align:center; margin-top:20px;">No residents found.</p>
+  </ng-template>
+
+  <!-- ===================== PAGINATION ===================== -->
+  <div class="pagination" *ngIf="filteredResidents.length > 0">
+
+    <div class="pagination-left">
+      <span>{{ filteredResidents.length }} items</span>
+    </div>
+
+    <div class="pagination-right">
+      <span>Rows per Page:</span>
+      <select [(ngModel)]="rowsPerPage" (change)="updatePagination()">
+        <option *ngFor="let option of rowsOptions" [value]="option">{{ option }}</option>
+      </select>
+
+      <span>{{ startItem }}–{{ endItem }} of {{ filteredResidents.length }}</span>
+
+      <ion-icon
+        name="chevron-back-outline"
+        [class.disabled]="currentPage === 1 || rowsPerPage === 'All'"
+        (click)="prevPage()">
+      </ion-icon>
+
+      <ion-icon
+        name="chevron-forward-outline"
+        [class.disabled]="currentPage === totalPages || rowsPerPage === 'All'"
+        (click)="nextPage()">
+      </ion-icon>
+    </div>
+
+  </div>
+
+  <!-- ===================== ADD RESIDENT MODAL ===================== -->
+  <ion-modal #addResidentModal class="wide-modal">
+    <ng-template>
+
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Add Resident</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="addResidentModal.dismiss()">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding" [scrollY]="false">
+
+        <div class="form-container">
+
+          <h2 class="form-title">Resident Information</h2>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+
+            <ion-item class="fillbar">
+              <ion-input [(ngModel)]="resident.firstName" placeholder="First Name"></ion-input>
+            </ion-item>
+
+            <ion-item class="fillbar">
+              <ion-input [(ngModel)]="resident.middleName" placeholder="Middle Name"></ion-input>
+            </ion-item>
+
+            <ion-item class="fillbar">
+              <ion-input [(ngModel)]="resident.lastName" placeholder="Last Name"></ion-input>
+            </ion-item>
+
+            <ion-item class="fillbar">
+              <ion-input [(ngModel)]="resident.suffix" placeholder="Suffix (Optional)"></ion-input>
+            </ion-item>
+          </div>
+
+          <!-- Birthdate -->
+          <div class="form-group">
+            <label class="form-label">Birthdate</label>
+            <ion-item class="fillbar">
+              <input type="date" [(ngModel)]="resident.birthday" />
+            </ion-item>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <ion-item class="fillbar">
+              <ion-select [(ngModel)]="resident.gender" interface="popover">
+                <ion-select-option value="Male">Male</ion-select-option>
+                <ion-select-option value="Female">Female</ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+
+          <!-- Purok -->
+          <div class="form-group">
+            <label class="form-label">Purok</label>
+            <ion-item class="fillbar">
+              <ion-input [(ngModel)]="resident.purok" placeholder="Purok"></ion-input>
+            </ion-item>
+          </div>
+
+          <!-- Years Living -->
+          <div class="form-group">
+            <label class="form-label">Years Living</label>
+            <ion-item class="fillbar">
+              <ion-input type="number" [(ngModel)]="resident.yearsLiving" placeholder="Ex: 5 years"></ion-input>
+            </ion-item>
+          </div>
+
+          <ion-button expand="block" color="primary" class="save-btn"
+            (click)="saveResident(); addResidentModal.dismiss()">
+            Save
+          </ion-button>
+
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- ===================== DETAILS MODAL ===================== -->
+  <ion-modal #detailsModal class="large-details-modal">
+    <ng-template>
+
+      <ion-header>
+        <ion-toolbar color="light">
+          <ion-title>Resident Details</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="detailsModal.dismiss()">
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+
+        <div class="details-grid">
+
+          <!-- LEFT -->
+          <div class="left-box">
+            <h2>{{ selectedResident.firstName }} {{ selectedResident.lastName }}</h2>
+
+            <ion-item>
+              <ion-label>Age:</ion-label>
+              <ion-text>{{ selectedResident.age }}</ion-text>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Birthday:</ion-label>
+              <ion-text>{{ selectedResident.birthday }}</ion-text>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Purok:</ion-label>
+              <ion-text>{{ selectedResident.purok }}</ion-text>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Years Living:</ion-label>
+              <ion-text>{{ selectedResident.yearsLiving }}</ion-text>
+            </ion-item>
+          </div>
+
+        </div>
+
+      </ion-content>
+
+    </ng-template>
+  </ion-modal>
+
+  <!-- ===================== EDIT RESIDENT MODAL ===================== -->
+<ion-modal #editResidentModal class="wide-modal">
+  <ng-template>
+
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Edit Resident</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="editResidentModal.dismiss()">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding" [scrollY]="false">
+
+      <div class="form-container">
+
+        <h2 class="form-title">Edit Information</h2>
+
+        <!-- Same form like Add -->
+        <div class="form-row">
+
+          <!-- Column 1 -->
+          <div class="form-column">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <ion-item class="fillbar">
+                <ion-input [(ngModel)]="editData.firstName"></ion-input>
+              </ion-item>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Middle Name</label>
+              <ion-item class="fillbar">
+                <ion-input [(ngModel)]="editData.middleName"></ion-input>
+              </ion-item>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <ion-item class="fillbar">
+                <ion-input [(ngModel)]="editData.lastName"></ion-input>
+              </ion-item>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="form-column">
+            <div class="form-group">
+              <label class="form-label">Suffix</label>
+              <ion-item class="fillbar">
+                <ion-input [(ngModel)]="editData.suffix"></ion-input>
+              </ion-item>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Birthday</label>
+              <ion-item class="fillbar">
+                <input type="date" [(ngModel)]="editData.birthday">
+              </ion-item>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Age</label>
+              <ion-item class="fillbar">
+                <ion-input type="number" [value]="calculateAge(editData.birthday)" disabled></ion-input>
+              </ion-item>
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="form-column">
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <ion-item class="fillbar">
+                <ion-select [(ngModel)]="editData.gender" interface="popover">
+                  <ion-select-option value="Male">Male</ion-select-option>
+                  <ion-select-option value="Female">Female</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Purok</label>
+              <ion-item class="fillbar">
+                <ion-input [(ngModel)]="editData.purok"></ion-input>
+              </ion-item>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Years Living</label>
+              <ion-item class="fillbar">
+                <ion-input [(ngModel)]="editData.yearsLiving"></ion-input>
+              </ion-item>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ✅ UPDATED: Call updateResident without dismissing modal yet -->
+        <ion-button expand="block" color="primary" (click)="updateResident()">
+          Update
+        </ion-button>
+
+      </div>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+</ion-content>

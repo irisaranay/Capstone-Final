@@ -1,0 +1,76 @@
+/* Container styling */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Name styling */
+.profile-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 10px 0 5px 0;
+  text-align: center;
+}
+
+/* Role label styling */
+.profile-role {
+  font-size: 0.8rem; /* smaller size */
+  color: blue;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 200;
+}
+
+/* Profile card styling */
+ion-card {
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* List item styling for better alignment */
+ion-item {
+  --inner-padding-start: 10px;
+  --inner-padding-end: 10px;
+  display: flex;
+  align-items: center;
+}
+
+ion-item ion-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+ion-item ion-label {
+  font-weight: 500;
+  margin-right: 5px;
+}
+
+ion-item ion-text {
+  color: #333;
+  font-weight: 400;
+}
+
+/* Action button styling */
+.action-buttons {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.edit-actions {
+  display: flex;
+  justify-content: center;   /* center ang buttons */
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.edit-actions ion-button {
+  width: 160px;              /* lapad ang button */
+}

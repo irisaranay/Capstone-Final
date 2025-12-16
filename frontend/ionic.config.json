@@ -1,0 +1,7 @@
+{
+  "name": "Barangay Connect",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

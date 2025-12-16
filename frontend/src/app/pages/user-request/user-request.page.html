@@ -1,0 +1,533 @@
+
+    <ion-content [fullscreen]="true" class="ion-padding">
+      <!-- ===================== SEARCH BAR ===================== -->
+      <div class="search-wrapper">
+        <div class="search-container">
+          <input type="text" [(ngModel)]="filterSearch" (input)="onFilterChange()">
+          <span class="search-icon">🔍</span>
+        </div>
+      </div>
+
+      <!-- ===================== FILTERS ===================== -->
+      <div class="filters-wrapper">
+        <div class="filter-section">
+          <label>Status :</label>
+          <select [(ngModel)]="filterStatus" (change)="onFilterChange()">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="For Print">For Print</option>
+            <option value="For Pickup">For Pickup</option>
+            <option value="Completed">Completed</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Expired">Expired</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <label>Type :</label>
+          <select [(ngModel)]="filterType" (change)="onFilterChange()">
+            <option value="all">All</option>
+            <option value="BARANGAY CLEARANCE">BARANGAY CLEARANCE</option>
+<option value="CERTIFICATE OF INDIGENCY">CERTIFICATE OF INDIGENCY</option>
+<option value="CERTIFICATE OF RESIDENCY">CERTIFICATE OF RESIDENCY</option>
+<option value="BUSINESS CLEARANCE">BUSINESS CLEARANCE</option>
+<option value="WATER INSTALLATION CLEARANCE">WATER INSTALLATION CLEARANCE</option>
+<option value="ELECTRICAL INSTALLATION CLEARANCE">ELECTRICAL INSTALLATION CLEARANCE</option>
+
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <label>Date :</label>
+          <input type="date" [(ngModel)]="filterDateFrom" (change)="onFilterChange()">
+          <span>to</span>
+          <input type="date" [(ngModel)]="filterDateTo" (change)="onFilterChange()">
+        </div>
+      </div>
+
+      <!-- ===================== TABLE ===================== -->
+      <div class="table-container">
+        <!-- Show spinner if loading -->
+  <div *ngIf="loading" class="spinner-wrapper">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading requests...</p>
+  </div>
+
+  <!-- Show table when not loading -->
+  <table class="status-table" *ngIf="!loading">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Document</th>
+              <th>Copies</th>
+              <th>Contact</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let req of pagedRequests" [class.active]="req.id === selectedRequestForReview?.id">
+              <td>
+                {{ req.created_at | date:'MMMM dd, yyyy' }}
+              </td>
+              <td>{{ req.user?.last_name }}, {{ req.user?.first_name }}</td>
+              <td>{{ req.documentType }}</td>
+              <td>{{ req.copies }}</td>
+              <td>{{ req.contact }}</td>
+              <td>
+                <span
+                  class="status"
+                  [ngClass]="{
+                    'status-pending': req.status === 'Pending',
+                    'status-approved': req.status === 'Approved',
+                    'status-rejected': req.status === 'Rejected',
+                    'status-completed': req.status === 'Completed',
+                    'status-pickup': req.status === 'For Pickup',
+                    'status-expired': req.status === 'Expired',
+                    'status-returned': req.status === 'Returned'
+                  }"
+                >
+                  {{ req.status || 'Pending' }}
+                </span>
+              </td>
+              <td>
+                <!-- Action Buttons -->
+
+                <button class="status-btn pending" *ngIf="req.status === 'Pending'" (click)="viewRequestModal(req)">
+                  <ion-icon name="time-outline"></ion-icon>
+                  Review
+                </button>
+
+                <button class="status-btn approved" *ngIf="req.status === 'Approved'" (click)="openTemplate(req)">
+                  <ion-icon name="print-outline"></ion-icon>
+                  For Print
+                </button>
+
+                <button class="status-btn returned" *ngIf="req.status === 'Returned'" (click)="resubmitRequest(req)">
+                  <ion-icon name="reload-outline"></ion-icon>
+                  Resubmit
+                </button>
+
+                <button class="status-btn completed" *ngIf="req.status === 'Completed'" (click)="viewRequestModal(req)">
+                  <ion-icon name="checkmark-circle-outline"></ion-icon>
+                  View Details
+                </button>
+
+                <button class="status-btn rejected" *ngIf="req.status === 'Rejected'" (click)="viewRequestModal(req)">
+                  <ion-icon name="close-circle-outline"></ion-icon>
+                  View Details
+                </button>
+               <!-- For Pickup Actions -->
+                <button 
+                  class="status-btn pickup"
+                  *ngIf="req.status === 'For Pickup'"
+                  (click)="openTemplate(req)"
+                >
+                  <ion-icon name="print-outline"></ion-icon>
+                  Reprint
+                </button>
+
+                <button 
+                  class="status-btn completed"
+                  *ngIf="req.status === 'For Pickup'"
+                  (click)="nextAction(req)"
+                >
+                  <ion-icon name="checkmark-circle-outline"></ion-icon>
+                  Mark as Released
+                </button>
+
+
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <!-- ===================== PAGINATION ===================== -->
+                <div class="pagination" *ngIf="!loading">
+                  <div class="pagination-left">
+                    <span>{{ filteredRequests.length }} items</span>
+                  </div>
+
+                  <div class="pagination-right">
+                    <span>Rows per Page:</span>
+                    <select [(ngModel)]="rowsPerPage" (change)="updatePagination()">
+                      <option *ngFor="let option of rowsOptions" [value]="option">{{ option }}</option>
+                    </select>
+                    <span>{{ startItem }}–{{ endItem }} of {{ filteredRequests.length }}</span>
+
+                    <ion-icon 
+                      name="chevron-back-outline"
+                      [class.disabled]="currentPage === 1 || rowsPerPage === 'All'"
+                      (click)="prevPage()"
+                    ></ion-icon>
+
+                    <ion-icon 
+                      name="chevron-forward-outline"
+                      [class.disabled]="currentPage === totalPages || rowsPerPage === 'All'"
+                      (click)="nextPage()"
+                    ></ion-icon>
+                  </div>
+                </div>
+
+                <!-- ===================== TEMPLATE MODAL (Revised Design) ===================== -->
+                <ion-modal [isOpen]="!!selectedRequestForTemplate" [backdropDismiss]="false">
+                  <ng-template>
+                    <ion-header>
+                      <ion-toolbar color="primary">
+                        <ion-title>Document Template Preview</ion-title>
+                        <ion-buttons slot="end">
+                          <ion-button (click)="closeTemplate()">Close</ion-button>
+                        </ion-buttons>
+                      </ion-toolbar>
+                    </ion-header>
+
+                    <ion-content class="ion-padding" style="--background: #f9f9f9;">
+                  
+                      <!-- ===== TEMPLATE DISPLAY AREA ===== -->
+                      <div id="print-styles">
+                <div id="printArea" class="print-container">
+
+                  <div class="a4-page">
+                    <div class="inner-border">
+                    <!-- ===== HEADER ===== -->
+                            <header class="header" *ngIf="selectedTemplate === 'clearance'">
+                              <div class="header-left">
+                                <img src="assets/barangay.png" alt="Left Logo" class="header-logo">
+                                <h2 class="header-left-h2">BARANGAY OFFICIALS</h2>
+                              </div>
+
+                              <div class="header-text">
+                                <p>REPUBLIC OF THE PHILIPPINES</p>
+                                <p>PROVINCE OF CEBU</p>
+                                <p>MUNICIPALITY OF CONSOLACION</p>
+                                <p>BARANGAY TILHA-ONG</p>
+                                <h1 class="no-underline">OFFICE OF THE PUNONG BARANGAY</h1>
+                                <div class="dashed-line"></div>
+                              </div>
+                            </header>
+
+                            <header class="header" *ngIf="selectedTemplate !== 'clearance'">
+                              <div class="header-left">
+                                <img src="assets/barangay.png" alt="Left Logo" class="header-logo">
+                                <h2 class="header-left-h2" >BARANGAY OFFICIALS</h2>
+                              </div>
+
+                              <div class="header-text">
+                                <p>REPUBLIC OF THE PHILIPPINES</p>
+                                <p>PROVINCE OF CEBU</p>
+                                <p>MUNICIPALITY OF CONSOLACION</p>
+                                <p>BARANGAY TILHA-ONG</p>
+                                <h1>OFFICE OF THE PUNONG BARANGAY</h1>
+                              </div>
+                            </header>
+
+                  <div class="body-container">
+                  <!-- LEFT COLUMN: Barangay Officials -->
+                  <div class="left-side">
+                    <ul>
+                      <li *ngFor="let official of officials">
+                        <strong>{{ official.name }}</strong>
+                        <span>{{ official.position }}</span>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  
+                      <!-- RIGHT COLUMN -->
+                      <div class="right-side" style="flex: 1; position: relative;">
+                        <h2 *ngIf="templateTitle">{{ templateTitle }}</h2>
+
+                  <div class="template-content">
+                    <div [innerHTML]="livePreviewHtml"></div>
+                </div>
+                      </div>
+
+                      </div> <!-- end right-side -->
+                </div>
+                  </div> <!-- end a4-page -->
+                </div> <!-- end printArea -->
+                </div>
+
+                <!-- ===== PRINT BUTTON ===== -->
+                <div class="print-btn" style="text-align: right; margin-top: 1rem;">
+                  <ion-button color="primary" (click)="printTemplate()">PRINT</ion-button>
+                </div>
+                    </ion-content>
+                  </ng-template>
+                </ion-modal>
+
+                <!-- REVIEW MODAL -->
+                <ion-modal [isOpen]="!!selectedRequestForReview" (ionModalDidDismiss)="closeReviewModal()" [backdropDismiss]="false">
+                  <ng-template>
+                    <ion-header>
+                      <ion-toolbar color="primary">
+                        <ion-title>Request Review</ion-title>
+                        <ion-buttons slot="end">
+                          <ion-button color="light" (click)="closeReviewModal()">Close</ion-button>
+                        </ion-buttons>
+                      </ion-toolbar>
+                    </ion-header>
+
+                    <ion-content class="ion-padding modal-container">
+                      <div class="modal-content-container">
+
+                        <!-- Profile Section -->
+                        <div class="profile-section">
+                          <div class="avatar-square">
+                            <img [src]="convertPhoto(selectedRequestForReview?.user?.photo)" />
+                          </div>
+                          <div class="profile-info">
+                            <h1>{{ selectedRequestForReview?.user?.first_name }} {{ selectedRequestForReview?.user?.last_name }}</h1>
+                            <p>Contact: {{ selectedRequestForReview?.contact || '-' }}</p>
+                            <p>Status: 
+                  <span 
+                    class="status-text" 
+                    [style.color]="getStatusColor(selectedRequestForReview?.status || 'Pending')">
+                    {{ selectedRequestForReview?.status || 'Pending' }}
+                  </span>
+                </p>
+
+
+          </div>
+        </div>
+
+        <hr class="profile-divider" />
+
+        <!-- Details Section (Always Visible) -->
+        <div class="details-section">
+          <div class="detail-item">
+            <span class="label">Document Type</span>
+            <span class="data">{{ selectedRequestForReview?.documentType }}</span>
+          </div>
+
+          <div 
+            class="detail-item"
+            *ngIf="isPurposeApplicable()"
+          >
+            <span class="label"><b>Purpose</b></span>
+            <span class="data">
+              {{ selectedRequestForReview?.purpose || '-' }}
+            </span>
+          </div>
+
+
+          <div class="detail-item" *ngIf="isLotBasedDocument()">
+            <span class="label">Lot Owned By</span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['lot_owned_by'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isLotBasedDocument()">
+            <span class="label">Tax Declaration No.</span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['tax_dec_no'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isLotBasedDocument()">
+            <span class="label">Lot No.</span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['lot_no'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isLotBasedDocument()">
+            <span class="label">Area (sq)</span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['area_sqm'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isBusinessClearance()">
+              <span class="label">Business Name</span>
+              <span class="data">{{ selectedRequestForReview?.extra?.['business_name'] || '-' }}</span>
+          </div>
+
+          <div class="detail-item" *ngIf="isBusinessClearance()">
+              <span class="label">Purok</span>
+              <span class="data">{{ selectedRequestForReview?.extra?.['purok'] || '-' }}</span>
+          </div>
+      
+          <div class="detail-item" *ngIf="isWaterInstallationClearance()">
+            <span class="label">Water Installation Type</span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['water_installation_type'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isWaterInstallationClearance()">
+            <span class="label">Purok</span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['water_location'] || '-' }}
+            </span>
+          </div>
+          
+          <!-- Certificate of Residency Details -->
+          <div class="detail-item" *ngIf="isCertificateOfResidency()">
+            <span class="label"><b>Years of Residency</b></span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['years_residency'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isCertificateOfResidency()">
+            <span class="label"><b>Calamity</b></span>
+            <span class="data">
+              {{ selectedRequestForReview?.extra?.['calamity'] || '-' }}
+            </span>
+          </div>
+
+          <div class="detail-item" *ngIf="isCertificateOfResidency()">
+            <span class="label"><b>Calamity Date</b></span>
+            <span class="data">
+              {{
+                selectedRequestForReview?.extra?.['calamity_date']
+                  ? (selectedRequestForReview?.extra?.['calamity_date'] | date:'longDate')
+                  : '-'
+              }}
+            </span>
+          </div>
+
+          <!-- Certificate of Indigency Details -->
+<div class="detail-item" *ngIf="isCertificateOfIndigency()">
+  <span class="label"><b>Where</b></span>
+  <span class="data">
+    {{ selectedRequestForReview?.extra?.['indigency_where'] || '-' }}
+  </span>
+</div>
+
+<div class="detail-item" *ngIf="isCertificateOfIndigency()">
+  <span class="label"><b>Purpose</b></span>
+  <span class="data">
+    {{ selectedRequestForReview?.extra?.['indigency_purpose'] || '-' }}
+  </span>
+</div>
+
+          <div class="detail-item">
+            <span class="label">Copies</span>
+            <span class="data">{{ selectedRequestForReview?.copies }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="label">Notes</span>
+            <span class="data">{{ selectedRequestForReview?.notes || '-' }}</span>
+          </div>
+
+          <!-- DATE REQUESTED (Pending & others) -->
+<div
+  class="detail-item"
+  *ngIf="selectedRequestForReview?.status !== 'Completed' 
+      && selectedRequestForReview?.status !== 'Rejected'"
+>
+  <span class="label">Date Requested</span>
+  <span class="data">
+    {{ selectedRequestForReview?.created_at | date:'fullDate' }}
+    {{ selectedRequestForReview?.created_at | date:'shortTime' }}
+  </span>
+</div>
+
+<!-- DATE COMPLETED -->
+<div
+  class="detail-item"
+  *ngIf="selectedRequestForReview?.status === 'Completed'"
+>
+  <span class="label">Date Completed</span>
+  <span class="data">
+    {{ selectedRequestForReview?.updated_at | date:'fullDate' }}
+    {{ selectedRequestForReview?.updated_at | date:'shortTime' }}
+  </span>
+</div>
+
+<!-- DATE REJECTED -->
+<div
+  class="detail-item"
+  *ngIf="selectedRequestForReview?.status === 'Rejected'"
+>
+  <span class="label">Date Rejected</span>
+  <span class="data">
+    {{ selectedRequestForReview?.updated_at | date:'fullDate' }}
+    {{ selectedRequestForReview?.updated_at | date:'shortTime' }}
+  </span>
+</div>
+
+        </div>
+
+        <!-- Action Buttons (Always Visible) -->
+        <div class="action-buttons">
+          <ion-button color="primary" *ngIf="selectedRequestForReview?.status === 'Pending'" (click)="confirmApprove(selectedRequestForReview!)">Approve</ion-button>
+          <ion-button
+    color="danger"
+    *ngIf="selectedRequestForReview?.status === 'Pending' && isRejectBarangayClearance()"
+    (click)="showRejectForm = true">
+    Reject
+  </ion-button>
+          <ion-button color="tertiary" *ngIf="selectedRequestForReview?.status === 'Approved'" (click)="nextAction(selectedRequestForReview!)">For Print</ion-button>
+          <ion-button color="dark" *ngIf="selectedRequestForReview?.status === 'For Print'" (click)="nextAction(selectedRequestForReview!)">For Pickup</ion-button>
+          <ion-button color="success" *ngIf="selectedRequestForReview?.status === 'For Pickup'" (click)="nextAction(selectedRequestForReview!)">Mark as Released</ion-button>
+        </div>
+
+        <!-- ====== UPDATE OVERLAY ====== -->
+        <div *ngIf="showUpdateForm" class="overlay">
+          <div class="overlay-content">
+            <h3>Request Update</h3>
+            <ion-item>
+              <ion-label>Missing Valid ID</ion-label>
+              <ion-checkbox [(ngModel)]="updateReasons.missingID"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Other Reason</ion-label>
+              <ion-input [(ngModel)]="updateReasons.other"></ion-input>
+            </ion-item>
+            <div class="overlay-buttons">
+              <ion-button color="medium" (click)="showUpdateForm = false">Cancel</ion-button>
+              <ion-button color="primary" (click)="confirmUpdate()">Submit Update Request</ion-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== REJECT OVERLAY ====== -->
+        <div *ngIf="showRejectForm" class="overlay" >
+          <div class="overlay-content">
+            <h3>Reject Request</h3>
+            <ion-item>
+              <ion-label>No ID Submitted</ion-label>
+              <ion-checkbox [(ngModel)]="rejectionReasons.noID"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Blurry Photo</ion-label>
+              <ion-checkbox [(ngModel)]="rejectionReasons.blurryPhoto"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Wrong Zone / Purok</ion-label>
+              <ion-checkbox [(ngModel)]="rejectionReasons.wrongZone"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Duplicate Request</ion-label>
+              <ion-checkbox [(ngModel)]="rejectionReasons.duplicate"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label>Resident Not Found</ion-label>
+              <ion-checkbox [(ngModel)]="rejectionReasons.notFound"></ion-checkbox>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Other Reason</ion-label>
+              <ion-input [(ngModel)]="rejectionReasons.other"></ion-input>
+            </ion-item>
+            <div class="overlay-buttons">
+              <ion-button color="medium" (click)="showRejectForm = false">Cancel</ion-button>
+              <ion-button color="danger" (click)="confirmReject()">Confirm Reject</ion-button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </ion-content>
+ 
+
+

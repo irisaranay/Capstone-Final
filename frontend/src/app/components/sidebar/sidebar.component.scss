@@ -1,0 +1,211 @@
+.layout {
+  display: flex;
+  height: 100vh;   /* full viewport height */
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background: #03144e;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  transition: width 0.3s ease, padding 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  height: 100vh;      /* make sure it spans full viewport */
+}
+
+.sidebar.collapsed {
+  width: 0;
+  padding: 0;
+}
+
+/* Sidebar header */
+.menu-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  height: 220px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.menu-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/consolacion.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) brightness(0.6);
+  z-index: 0;
+}
+
+.menu-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Sidebar Menu Label */
+.sidebar .menu-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #a0a0a0;
+  padding: 10px 15px;
+  text-transform: uppercase;
+  cursor: default; /* not clickable */
+  background: transparent !important; /* prevent hover/bg */
+  pointer-events: none; /* disables hover/highlight */
+}
+
+/* Sidebar Menu Items (clickable) */
+.sidebar ul.menu li:not(.menu-label) {
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* Hover effect only for clickable items */
+.sidebar ul.menu li:not(.menu-label):hover {
+  background: #31438a46;
+  border-radius: 8px;
+}
+
+/* Active item */
+.sidebar ul.menu li.active {
+  background: #345cfa;
+  border-radius: 8px;
+}
+/* Logout button sticks to bottom */
+.sidebar ul.menu li.logout {
+  margin-top: 100;     /* pushes it to bottom */
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+/* Logo */
+.logo-img {
+  position: relative;
+  z-index: 2;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.2px;
+  border: 0.1px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.sidebar.collapsed .logo-img {
+  width: 50px;
+  height: 50px;
+}
+
+.logo-text {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+}
+
+.sidebar.collapsed .logo-text {
+  display: none;
+}
+
+/* Sidebar menu */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0;
+  flex: 1;  /* allow logout to stick to bottom */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* DEFAULT state */
+.menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.menu li ion-icon {
+  font-size: 22px;
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+
+/* HOVER COLOR */
+.menu li:hover {
+  background: rgba(210, 222, 243, 0.148);   /* lighter blue */
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.menu li:hover ion-icon {
+  color: #fff;
+}
+
+/* ACTIVE PAGE COLOR */
+.menu li.active {
+  background: rgba(37, 99, 235, 1);     /* solid darker blue */
+  color: #fff;
+}
+
+.menu li.active ion-icon {
+  color: #fff;
+}
+
+.sidebar.collapsed .menu li span {
+  display: none;
+}
+
+/* ================= LOGOUT ================= */
+.menu li.logout {
+  margin-top: auto; /* pushes logout to bottom */
+  padding-left: 20px; /* aligns with other menu items */
+  color: #ffffff; /* optional red color for logout */
+}
+
+.menu li.logout ion-icon {
+  color: #ff4d4d;
+}
+
+/* optional hover for logout */
+.menu li.logout:hover {
+  background: rgba(255, 77, 77, 0.1);
+  color: #ff4d4d;
+}
+
+.menu li.logout:hover ion-icon {
+  color: #ff4d4d;
+}

@@ -1,0 +1,77 @@
+/* ✅ FULL SCREEN BACKGROUND */
+.otp-bg {
+  --background: none;
+  background: url('/assets/newoff.jpg') no-repeat center center / cover;
+  position: relative;
+}
+
+/* ✅ BLUR + PEARL WHITE OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(56, 56, 185, 0.407); /* pearl white */
+  z-index: 1;
+}
+
+/* ✅ OTP CARD */
+.otp-wrapper {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ TITLE */
+.title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* ✅ OTP BOXES */
+.otp-box-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.otp-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.otp-box ion-input {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.back-btn {
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* optional subtle hover/press glow */
+.back-btn:active {
+  opacity: 0.85;
+}
+
+
+

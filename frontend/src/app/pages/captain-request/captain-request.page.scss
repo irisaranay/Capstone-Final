@@ -1,0 +1,970 @@
+/* ===================== SEARCH BAR ===================== */
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+
+  .search-container {
+    position: relative;
+    width: 50%;
+
+    input {
+      width: 100%;
+      padding: 10px 40px 10px 15px;
+      border-radius: 20px;
+      border: 2px solid #2563eb;
+      outline: none;
+      font-size: 16px;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: #2563eb;
+    }
+  }
+}
+
+/* ===================== FILTERS ===================== */
+.filters-wrapper {
+  display: flex;
+  gap: 30px;
+  padding: 20px 0;
+
+  .filter-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 0;
+
+    label {
+      color: #475569;
+      min-width: 55px;
+    }
+
+    select,
+    input[type="date"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+  }
+}
+
+/* ===================== TABLE ===================== */
+.table-container {
+  margin-top: 25px;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+
+    thead th {
+      background-color: #03144e;
+      color: #fff;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+      border-bottom: 2px solid #1e40af;
+      font-size: 16px; /* Adjust this for header text size */
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f1f5f9;
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    tbody tr:hover {
+      background-color: #e0e7ff;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+      font-size: 14.5px; /* Adjust this for body text size */
+    }
+  }
+}
+
+.user-photo {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+/* ===================== STATUS COLORS ===================== */
+.status {
+  font-weight: 600;
+}
+
+.status-pending {
+  color: #dfa802;
+}
+.status-approved {
+  color: #03b50f;
+}
+.status-rejected {
+  color: #e74c3c;
+}
+.status-completed {
+  color: #58608a;
+}
+.status-pickup {
+  color: #007bff;
+}
+.status-expired {
+  color: #e74c3c;
+}
+.status-returned {
+  color: #f45809;
+}
+
+/* ===================== STATUS BUTTONS ===================== */
+.status-btn {
+  display: flex;
+  align-items: center;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  background-color: #fff;
+  transition: all 0.25s ease;
+  padding: 8px 18px;
+  min-width: 160px;
+  height: 42px;
+  gap: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+  ion-icon {
+    font-size: 18px;
+    padding: 6px 8px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  span {
+    flex: 1;
+    text-align: center;
+    color: #000;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  &.completed ion-icon {
+    background: linear-gradient(135deg, #2f4893, #2f4893);
+  }
+  &.incomplete ion-icon {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+  }
+  &.pickup ion-icon {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+  }
+  &.expired ion-icon {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+  }
+  &.pending ion-icon {
+    background: linear-gradient(135deg, #dfa802, #dfa802);
+  }
+  &.approved ion-icon {
+    background: linear-gradient(135deg, #03b50f, #03b50f);
+  }
+  &.rejected ion-icon {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: #fff;
+  }
+}
+
+/* ===================== PAGINATION ===================== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #475569;
+
+  .pagination-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+    }
+
+    ion-icon {
+      font-size: 18px;
+      cursor: pointer;
+    }
+  }
+}
+
+/* ===================== IMAGE BOX ===================== */
+.image-box {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===================== TEMPLATE MODAL ===================== */
+ion-modal::part(content) {
+  --width: 60%;
+  --height: 100%;
+  --max-width: 900px;
+  --max-height: 90%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+ion-modal ion-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+.print-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-y: auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.letter-page {
+  position: relative;
+  width: 8.5in;
+  min-height: 11in;
+  background: white;
+  padding: 1in;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  font-family: "Times New Roman", serif;
+  color: #000;
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  ion-modal::part(content) {
+    --width: 95%;
+    --height: 90%;
+  }
+
+  .letter-page {
+    width: 100%;
+    padding: 20px;
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+}
+
+.image-box {
+  width: 120px;
+  height: 120px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Search suggestions */
+.search-item {
+  position: relative;
+}
+
+.suggestions {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-top: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  max-height: 150px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.suggestion-item:hover {
+  background: #e2e8f0;
+}
+
+.saved-banner {
+  margin-top: 10px;
+  background: #e6f9e6;
+  color: #157f1f;
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+/* Spinner itself */
+ion-spinner {
+  width: 40px;
+  height: 40px;
+  --color: #3880ff; // primary Ionic blue, change if you want
+}
+/* Indent first line of paragraphs with class indigency-cert */
+
+
+/* ===================== MODALS ===================== */
+ion-modal::part(content) {
+  --width: 60%;
+  --height: 100%;
+  --max-width: 900px;
+  --max-height: 90%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f4;
+
+  ion-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    background: #f4f4f4;
+    padding: 20px;
+  }
+}
+
+.print-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-y: auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+
+
+
+.modal-container {
+  --background: #f3f6fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40%;
+}
+
+.modal-content-container {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 850px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.382);
+  border: 1px solid #e6ecf5;
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.avatar-square {
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 3px solid #007bff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef4ff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-square img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #0b1736;
+  font-weight: 600;
+}
+
+.profile-info p {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Blue Status Text */
+.status-text {
+  color: #0ba649;
+  font-weight: 600;
+}
+
+/* Divider (grid-style line) */
+.profile-divider {
+  border: none;
+  border-top: 3px solid #cfd8e5;
+  margin: 1.5rem 0;
+}
+
+/* Details Section */
+.details-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fbff;
+  border: 1px solid #e0e7f1;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.detail-item .label {
+  color: #445071;
+  font-weight: 500;
+  font-size: 1rem;
+  width: 140px;
+}
+
+.detail-item .data {
+  color: #1e1e2f;
+  font-size: 1rem;
+  flex: 1;
+  text-align: right;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  justify-content: flex-end;
+}
+
+ion-button {
+  --border-radius: 10px;
+  --padding-start: 1.2rem;
+  --padding-end: 1.2rem;
+  --padding-top: 0.55rem;
+  --padding-bottom: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ion-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  ion-modal::part(content) {
+    --width: 95%;
+    --height: 90%;
+  }
+
+  .letter-page {
+    width: 100%;
+    padding: 20px;
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+
+  .review-modal,
+  .details-modal {
+    --width: 90%;
+    --height: 80%;
+  }
+}
+
+/* ===================== SPINNER & ICON ===================== */
+.spinner-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 14px;
+  color: #666;
+  gap: 10px;
+}
+
+ion-icon.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.overlay-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+#print-styles {
+
+.a4-page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: white;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  font-family: "Times New Roman", serif;
+  color: #000;
+  overflow: hidden;
+  box-sizing: border-box;
+  page-break-after: always;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 10mm;
+}
+
+.header-logo {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin-top: 3mm;
+}
+
+.header-text {
+  flex: 1;
+  text-align: center;
+}
+
+.header-text p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.header-text h1 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 4px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: black;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+}
+
+.header-left .header-logo {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin-top: 3mm;
+}
+
+.header-left-h2 {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: red;
+  margin-top: 1px;
+  text-align: center;
+}
+
+.body-container {
+  display: flex;
+  gap: 1px;
+  height: 100%;
+}
+
+.left-side {
+  width: 25%;
+  padding-right: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0;
+}
+
+.left-side ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.left-side li {
+  margin-bottom: 4px;
+  font-size: 4px;
+  line-height: 1.6;
+}
+
+.left-side li strong {
+  display: block;
+  font-size: 10px;
+  color: black;
+  margin-bottom: 2px;
+}
+
+.left-side li span {
+  display: block;
+  font-size: 12px;
+  color: #000;
+  margin-bottom: 6px;
+}
+
+.right-side {
+  width: 70%;
+  padding-left: 10px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.title-center {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.cert-title {
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+.image-box {
+  width: 100px;
+  height: 90px;
+  border: 2px dashed #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.cert-body {
+  text-align: justify;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ===================== TEMPLATE MODAL ===================== */
+ion-modal::part(content) {
+  --width: 60%;
+  --height: 100%;
+  --max-width: 900px;
+  --max-height: 90%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+ion-modal ion-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+.print-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-y: auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.letter-page {
+  position: relative;
+  width: 8.5in;
+  min-height: 11in;
+  background: white;
+  padding: 1in;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  font-family: "Times New Roman", serif;
+  color: #000;
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  ion-modal::part(content) {
+    --width: 95%;
+    --height: 90%;
+  }
+
+  .letter-page {
+    width: 100%;
+    padding: 20px;
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+}
+
+.image-box {
+  width: 120px;
+  height: 120px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.indigency-cert {
+  text-indent: 2em;
+}
+
+.blue-text { color: blue; }
+.red-text { color: red; }
+.green-text { color: green; }
+
+.red-title { color: red; }
+.blue-title { color: blue; }
+
+.dashed-line {
+  width: 100%;
+  margin: 10px auto 0;
+  border-top: 3px solid transparent;
+  border-image: repeating-linear-gradient(
+    to right,
+    rgb(9, 136, 215) 0 12px,
+    transparent 12px 20px
+  ) 1;
+}
+
+.no-underline {
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+/* SIGNATURE SECTION */
+.signing-area {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.signing-area .signatory-left,
+.signing-area .signatory-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.signing-area .signatory-left .label {
+  font-size: 12px;
+  margin: 0 0 5px 0;
+}
+
+.signing-area .signatory-left .name {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 3px 0;
+  text-decoration: underline;
+  text-indent: 50px;
+}
+
+.signing-area .signatory-left .position {
+  font-style: normal;
+  font-size: 12px;
+  margin: 0;
+  text-indent: 80px;
+}
+
+.signing-area .signatory-right .label {
+  font-size: 12px;
+  margin: 70px 0 0 0;
+  text-indent: -270px;
+}
+
+.signing-area .signatory-right .name {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 3px 0;
+  text-decoration: underline;
+  text-indent: -210px;
+}
+
+.signing-area .signatory-right .position {
+  font-style: normal;
+  font-size: 12px;
+  margin: 0;
+  text-indent: -180px;
+}
+
+.signature-section {
+  margin-top: 40px;
+}
+
+.signature-block.left .label {
+  font-size: 14px;
+  margin: 0;
+}
+.signature-block.left .name {
+  font-weight: bold;
+  margin: 0;
+  text-indent: 60px;
+  font-size: 14px;
+}
+.signature-block.left .position {
+  margin: 0;
+  text-indent: 100px;
+  font-size: 14px;
+}
+
+/* CENTER */
+.signature-block.center .label {
+  margin: 20px 0 0 0;
+  text-indent: -120px;
+  font-size: 14px;
+}
+.signature-block.center .name {
+  font-weight: bold;
+  margin: 0;
+  text-indent: 130px;
+  font-size: 14px;
+}
+.signature-block.center .position {
+  margin: 0;
+  text-indent: 140px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* RIGHT */
+.signature-block.right .label {
+  font-size: 14px;
+  margin: 0;
+  text-indent: 300px;
+}
+.signature-block.right .name {
+  font-weight: bold;
+  margin: 0;
+  text-indent: 360px;
+  font-size: 14px;
+}
+.signature-block.right .position {
+  margin: 0;
+  text-indent: 390px;
+  font-size: 14px;
+}
+
+/* Blue inner border */
+.inner-border {
+  width: 200mm;
+  height: 287mm;
+  position: absolute;
+  top: 0.2in;
+  left: 0.2in;
+  bottom: 0.2in;
+  right: 0.2in;
+  border: 4px solid rgb(86, 186, 225);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.inner-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 180px;
+  width: 2px;
+  height: 100%;
+  background-color: #56baf1;
+}
+
+} /* END OF #print-styles */
+
